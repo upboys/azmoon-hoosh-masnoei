@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173f73">
+<title>ماجراجویی در دنیای هوش مصنوعی | آموزش و آزمون پایه اول تا ششم</title>
+<style>
+:root{--navy:#173f73;--blue:#2864a8;--sky:#eaf3ff;--ink:#1d2d43;--muted:#66758a;--mint:#dff6ed;--green:#14784d;--red:#b73545;--gold:#ffcf70;--paper:#fff;--accent1:#173f73;--accent2:#2864a8;--wash1:#e5f3ff;--wash2:#fbf5ff;--soft:#edf6ff;--orb:#ffffff12}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 8% 5%,var(--wash1),transparent 28%),linear-gradient(140deg,var(--wash1),var(--wash2));font-family:Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.9}
+button,input,select{font:inherit}
+.wrap{width:min(920px,100%);margin:auto;padding:clamp(10px,3vw,26px)}
+.panel{background:var(--paper);border:1px solid #e7edf5;border-radius:24px;padding:clamp(16px,4vw,30px);box-shadow:0 12px 36px #1b3a6412;margin:10px 0 18px}
+.hero{overflow:hidden;position:relative;background:linear-gradient(120deg,var(--accent1),var(--accent2) 60%,var(--accent3,var(--accent2)));color:#fff;border:0;min-height:190px}
+.hero h1{color:#fff;font-size:clamp(23px,5vw,36px);margin:8px 0}
+.hero p{color:#e8f2ff;margin:8px 0;max-width:690px}
+.hero .orb{position:absolute;width:190px;height:190px;border-radius:50%;background:var(--orb);left:-60px;top:-80px}
+.hero-art{position:absolute;left:22px;bottom:8px;font-size:clamp(30px,7vw,58px);opacity:.92;filter:drop-shadow(0 6px 12px #0002);transform:rotate(-8deg);pointer-events:none}
+.hero>*:not(.hero-art):not(.orb){position:relative;z-index:1}
+.pill{display:inline-block;border-radius:30px;background:#fff1ce;color:#765000;padding:4px 13px;font-size:13px;font-weight:bold}
+.hero .pill{background:#ffffff20;color:#fff}
+h1,h2,h3{line-height:1.55}
+label{display:block;font-weight:bold;margin:12px 0 5px}
+input,select{width:100%;min-height:50px;border:1px solid #ccd8e8;border-radius:13px;padding:10px 13px;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus,button:focus-visible{outline:3px solid #8fc2ff;outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.btn{border:0;border-radius:14px;padding:12px 18px;min-height:48px;font-weight:bold;cursor:pointer;transition:transform .12s,filter .12s}
+.btn:active{transform:scale(.98)}
+.primary{background:var(--accent2);color:#fff}
+.secondary{background:#edf3fb;color:var(--navy)}
+.green{background:#137a55;color:white}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:13px;color:var(--muted)}
+.resume-box{background:#fff8e6;border:1px solid #f0d592;border-radius:16px;padding:14px 16px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.feature-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.feature{background:#ffffff18;border:1px solid #ffffff25;border-radius:14px;padding:10px;text-align:center;font-size:13px}
+.progress-wrap{height:11px;background:#e8eef6;border-radius:20px;overflow:hidden;margin:12px 0 18px}
+.progress{height:100%;width:0;background:linear-gradient(90deg,var(--accent2),var(--accent3,var(--accent2)));transition:width .2s}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.timer-badge{background:#f2f6fc;color:var(--navy);border:1px solid #dce6f3;border-radius:20px;padding:3px 11px;font-weight:bold}
+.timer-badge.warn{background:#fff1cf;color:#7a4e00;border-color:#ebd08b}
+
+/* استایل کارت آموزش تعاملی قبل از هر بخش */
+.lesson-card{border-radius:22px;padding:clamp(18px,4vw,26px);margin:8px 0 14px;border:2px solid #d9e7f7;background:linear-gradient(155deg,#f8fbff 0%,#ffffff 55%,#f3faf7 100%);box-shadow:0 10px 28px #173f730d;position:relative;overflow:hidden}
+.lesson-badge{display:inline-flex;align-items:center;gap:6px;background:var(--soft);color:var(--accent1);border:1px solid color-mix(in srgb,var(--accent2) 25%,transparent);padding:5px 14px;border-radius:30px;font-size:13px;font-weight:bold}
+.lesson-header{display:flex;align-items:center;gap:14px;margin:14px 0 12px}
+.lesson-icon{flex:0 0 58px;height:58px;border-radius:18px;background:linear-gradient(135deg,var(--accent1),var(--accent2));color:#fff;display:grid;place-items:center;font-size:28px;box-shadow:0 6px 16px color-mix(in srgb,var(--accent2) 30%,transparent)}
+.lesson-title{font-size:clamp(19px,3.5vw,25px);font-weight:bold;color:var(--accent1);margin:0}
+.lesson-sub{font-size:13px;color:var(--muted);margin:2px 0 0}
+.lesson-lead{font-size:16px;color:#24354d;background:#fff;border-right:4px solid var(--accent2);padding:12px 15px;border-radius:12px;margin:12px 0;box-shadow:0 2px 10px #00000006}
+.lesson-points{display:grid;gap:10px;margin:14px 0}
+.lesson-point{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid #e6eef7;border-radius:14px;padding:11px 14px}
+.lesson-point-ico{font-size:20px;line-height:1.4}
+.lesson-point-text{font-size:15px;color:#1e2f46}
+.lesson-point-text strong{color:var(--accent1)}
+.lesson-tip{background:#fff9e8;border:1px dashed #e5be58;border-radius:14px;padding:12px 15px;margin-top:14px;font-size:14px;color:#5c4200;display:flex;align-items:flex-start;gap:10px}
+.lesson-tip strong{color:#825700}
+
+.q-topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.qtag{color:var(--accent2);font-weight:bold;font-size:14px}
+.mini-lesson-btn{border:1px solid #d5e3f4;background:var(--soft);color:var(--accent1);border-radius:12px;padding:6px 12px;font-size:13px;font-weight:bold;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.mini-lesson-btn:hover{filter:brightness(.97)}
+.question{font-size:clamp(18px,3vw,23px);font-weight:bold;margin:10px 0 20px}
+.options{display:grid;gap:11px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:right;border:2px solid #e8edf4;background:#f8fafd;color:var(--ink);border-radius:15px;padding:12px 14px;min-height:60px;cursor:pointer}
+.opt.selected{border-color:var(--accent2);background:var(--soft);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent2) 12%,transparent)}
+.letter{flex:0 0 34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#e3edfa;color:var(--navy);font-weight:bold}
+.opt.selected .letter{background:var(--accent2);color:#fff}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.actions .btn{flex:1}
+.hidden{display:none!important}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stat{background:#f3f7fc;border-radius:15px;padding:12px;text-align:center}
+.stat strong{display:block;font-size:25px;color:var(--navy)}
+.score{font-size:clamp(34px,8vw,52px);font-weight:bold;color:var(--green);line-height:1.3}
+.analysis-box{border:1px solid #dce6f2;background:#fbfdff;border-radius:18px;padding:18px;margin:18px 0}
+.topic-row{border:1px solid #e6edf6;background:#fff;border-radius:14px;padding:12px 14px;margin:10px 0}
+.topic-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:bold}
+.topic-pct{color:var(--navy)}
+.topic-bar{height:10px;background:#e9eff7;border-radius:20px;overflow:hidden;margin:8px 0}
+.topic-bar>span{display:block;height:100%;border-radius:20px}
+.topic-bar.high>span{background:linear-gradient(90deg,#1b9a6b,#45c48e)}
+.topic-bar.mid>span{background:linear-gradient(90deg,#2c78c9,#68a8eb)}
+.topic-bar.low>span{background:linear-gradient(90deg,#d18324,#e6a84c)}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.summary-card{border-radius:14px;padding:12px 14px;font-size:14px}
+.summary-card.strength{background:#effbf5;border:1px solid #c5ecd8}
+.summary-card.improve{background:#fff8eb;border:1px solid #f2dba8}
+.review{border:1px solid #e3eaf2;border-radius:15px;padding:14px;margin:12px 0;break-inside:avoid}
+.review p{margin:7px 0}
+.correct{color:var(--green);font-weight:bold}.wrong{color:var(--red);font-weight:bold}
+.small{font-size:13px;color:var(--muted)}
+.result-head{background:linear-gradient(135deg,#edf8ff,#f2fff8);border-radius:18px;padding:18px}
+.result-code{font-size:12px;color:#60738a;direction:ltr;text-align:right}
+.chart{height:12px;background:#edf1f6;border-radius:20px;overflow:hidden;margin:10px 0}
+.chart>span{display:block;height:100%;background:linear-gradient(90deg,#2c83c9,#27a879)}
+.footer{text-align:center;color:#75849a;font-size:12px;padding:12px}
+@media(max-width:620px){.grid,.summary-grid{grid-template-columns:1fr}.feature-row{grid-template-columns:1fr}.panel{border-radius:19px}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:9px 4px}.stat strong{font-size:21px}.actions{display:grid;grid-template-columns:1fr 1fr}.actions .btn{width:100%}.meta{font-size:12px}}
+@media(max-width:360px){.stats{grid-template-columns:1fr 1fr}.actions{grid-template-columns:1fr}.opt{padding:10px}.letter{flex-basis:30px;height:30px}}
+
+/* بهبود چیدمان و نمایش نمودارها و درصدها در چاپ و PDF */
+@media print{
+ @page{size:A4;margin:10mm}
+ body{background:#fff!important;color:#111;font-size:10.5pt;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .wrap{width:100%;padding:0;margin:0}
+ .panel{box-shadow:none;border:0;padding:0;margin:0}
+ #intro,#quiz,.no-print,.footer{display:none!important}
+ #report{display:block!important}
+ .result-head{background:#edf8ff!important;padding:14px;border-radius:14px;break-inside:avoid;page-break-inside:avoid}
+ .score{font-size:32pt!important}
+ .stats{margin:10px 0;gap:8px;break-inside:avoid;page-break-inside:avoid}
+ .stat{padding:8px;background:#f3f7fc!important}
+ .analysis-box{margin:10px 0;padding:12px;border:1px solid #cfdbe9;background:#fbfdff!important;break-inside:avoid;page-break-inside:avoid}
+ .analysis-box h2{font-size:13pt;margin:0 0 6px}
+ .topic-row{margin:6px 0;padding:8px 10px;background:#fff!important;border:1px solid #dfe7f1;break-inside:avoid;page-break-inside:avoid}
+ .topic-head{display:flex!important;justify-content:space-between!important;align-items:center!important;font-size:10pt}
+ .topic-bar{height:8px!important;margin:5px 0!important;background:#e5ecf5!important;overflow:hidden!important}
+ .topic-bar>span{display:block!important;height:100%!important}
+ .topic-bar.high>span{background:#1b9a6b!important}
+ .topic-bar.mid>span{background:#2c78c9!important}
+ .topic-bar.low>span{background:#d18324!important}
+ .chart{height:10px!important;background:#e5ecf5!important}
+ .chart>span{display:block!important;height:100%!important;background:#27a879!important}
+ .summary-grid{gap:8px;margin-top:8px;break-inside:avoid;page-break-inside:avoid}
+ .summary-card{padding:8px 10px;font-size:9.8pt}
+ .summary-card.strength{background:#effbf5!important}
+ .summary-card.improve{background:#fff8eb!important}
+ .review{break-inside:avoid;page-break-inside:avoid;border:1px solid #d5dfe9;padding:10px;margin:8px 0}
+}
+
+body[data-grade="1"]{--accent1:#145c83;--accent2:#20a6a1;--accent3:#72c9b2;--wash1:#e2fbf5;--wash2:#f2fbff;--soft:#e8fbf5;--orb:#ffffff20}
+body[data-grade="2"]{--accent1:#2860a7;--accent2:#5687df;--accent3:#8cb6ff;--wash1:#e8f1ff;--wash2:#f7f4ff;--soft:#edf4ff;--orb:#ffffff20}
+body[data-grade="3"]{--accent1:#5b4aa5;--accent2:#8a69d5;--accent3:#c09af1;--wash1:#f0eaff;--wash2:#fff4fb;--soft:#f5efff;--orb:#ffffff20}
+body[data-grade="4"]{--accent1:#9a5a16;--accent2:#d58a27;--accent3:#f0bb57;--wash1:#fff3d9;--wash2:#fff9ec;--soft:#fff5e4;--orb:#ffffff20}
+body[data-grade="5"]{--accent1:#176b55;--accent2:#269879;--accent3:#65c5a2;--wash1:#e3f8ef;--wash2:#effcf8;--soft:#e9faf2;--orb:#ffffff20}
+body[data-grade="6"]{--accent1:#34445e;--accent2:#536f91;--accent3:#8da8c7;--wash1:#e9eff7;--wash2:#f6f8fc;--soft:#edf2f9;--orb:#ffffff20}
+body[data-grade] .primary,body[data-grade] .green{background:var(--accent2)}
+body[data-grade] .score,body[data-grade] .stat strong{color:var(--accent1)}
+body[data-grade] .chart>span{background:linear-gradient(90deg,var(--accent2),var(--accent3))}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="panel hero" id="intro">
+ <div class="orb"></div><div class="hero-art" id="heroArt" aria-hidden="true">🧠 ✨ 🚀</div>
+ <span class="pill" id="heroPill">ویژه پایه‌های اول تا ششم ابتدایی</span>
+ <h1 id="heroTitle">🌟 ماجراجویی در دنیای هوش مصنوعی</h1>
+ <p>آماده‌ای توانایی‌هایت را در شناخت دنیای هوش مصنوعی امتحان کنی؟ ابتدا درسنامه کوتاه هر بخش را بخوان و سپس با دقت به سؤال‌ها پاسخ بده.</p>
+ <div class="feature-row">
+  <div class="feature">📖 آموزش + ۲۵ سؤال</div><div class="feature" id="timeFeature">⏱️ زمان پیشنهادی ۴۰ دقیقه</div><div class="feature">🔒 کاملاً آفلاین</div>
+ </div>
+</section>
+<section class="panel" id="entry">
+ <div class="resume-box hidden" id="resumeBox">
+  <div>
+   <b>یک آزمون نیمه‌تمام روی این دستگاه پیدا شد!</b>
+   <div class="small" id="resumeInfo"></div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+   <button class="btn green" id="resumeBtn" type="button">ادامه آزمون</button>
+   <button class="btn secondary" id="clearSavedBtn" type="button">شروع تازه</button>
+  </div>
+ </div>
+ <h2>شروع ماجراجویی</h2>
+ <div class="grid">
+  <div><label for="student">نام و نام خانوادگی دانش‌آموز</label><input id="student" maxlength="60" autocomplete="name" placeholder="نامت را اینجا بنویس"></div>
+  <div><label for="grade">پایه تحصیلی</label><select id="grade"><option value="1">پایه اول</option><option value="2">پایه دوم</option><option value="3">پایه سوم</option><option value="4">پایه چهارم</option><option value="5">پایه پنجم</option><option value="6">پایه ششم</option></select></div>
+ </div>
+ <p class="note" id="entryNote">هر پایه ۲۵ سؤال چهارگزینه‌ای در ۵ بخش آموزشی دارد. پیش از سؤال‌های هر بخش، یک درسنامه کوتاه و تصویری نمایش داده می‌شود.</p>
+ <button class="btn primary" id="startBtn" type="button" style="width:100%">شروع آموزش و آزمون 🚀</button>
+</section>
+<section class="panel hidden" id="quiz">
+ <div class="meta">
+  <span id="gradeLabel"></span>
+  <span class="timer-badge" id="timerBadge">⏱️ زمان: ۰۰:۰۰ / ۴۰:۰۰</span>
+  <span id="counter"></span>
+ </div>
+ <div class="progress-wrap"><div class="progress" id="bar"></div></div>
+
+ <div id="lessonView" class="hidden">
+  <div class="lesson-card" id="lessonCardContent"></div>
+  <div class="actions">
+   <button class="btn secondary" id="lessonPrevBtn" type="button">← بازگشت به سؤال قبلی</button>
+   <button class="btn primary" id="lessonStartBtn" type="button">یاد گرفتم! بریم سراغ سؤال‌های این بخش 🚀</button>
+  </div>
+ </div>
+
+ <div id="questionView">
+  <div class="q-topbar">
+   <div class="qtag" id="qnum"></div>
+   <button class="mini-lesson-btn" id="reviewLessonBtn" type="button">📖 مرور درسنامه این بخش</button>
+  </div>
+  <div class="question" id="question"></div>
+  <div class="options" id="options"></div>
+  <div class="actions">
+   <button class="btn secondary" id="prev" type="button">← سؤال قبلی</button>
+   <button class="btn primary" id="next" type="button">سؤال بعدی →</button>
+   <button class="btn green hidden" id="finish" type="button">پایان و مشاهده نتیجه</button>
+  </div>
+  <p class="note">پاسخ انتخاب‌شده مشخص می‌شود و به‌طور خودکار در همین دستگاه ذخیره می‌گردد. تا پایان آزمون می‌توانی آن را تغییر بدهی.</p>
+ </div>
+</section>
+<section class="panel hidden" id="report">
+ <div id="reportContent"></div>
+ <div class="actions no-print">
+  <button class="btn green" id="pngBtn" type="button">📷 دریافت تصویر کارت گزارش</button>
+  <button class="btn primary" id="printBtn" type="button">🖨️ چاپ / ذخیره PDF</button>
+  <button class="btn secondary" id="shareBtn" type="button">↗ اشتراک‌گذاری</button>
+  <button class="btn secondary" id="restartBtn" type="button">آزمون دوباره</button>
+ </div>
+ <p class="note no-print">تصویر PNG یک کارت خلاصه و تحلیل موضوعی برای ارسال سریع در پیام‌رسان می‌سازد. برای ذخیره گزارش کامل همراه با همه سؤال‌ها، از «چاپ / ذخیره PDF» استفاده کن.</p>
+</section>
+<div class="footer">این آزمون بدون اینترنت اجرا می‌شود. نام و پاسخ‌ها فقط در همین دستگاه پردازش می‌شوند و به سروری ارسال نمی‌شوند.</div>
+</div>
+<script>
+// ============================================================
+// تنظیم مدت زمان پیشنهادی آزمون (بر حسب دقیقه)
+// برای تغییر زمان آزمون، فقط عدد زیر را تغییر دهید:
+const QUIZ_MINUTES = 40;
+// ============================================================
+
+const SUGGESTED_SECONDS = QUIZ_MINUTES * 60;
+const STORAGE_KEY = "ai_quiz_g1_6_progress_v6";
+
+const lessons = {
+ "1": {
+  "مفاهیم پایه هوش مصنوعی": {
+   icon: "🤖",
+   lead: "هوش مصنوعی یعنی برنامه‌ها و رایانه‌هایی که انسان‌ها آن‌ها را طوری می‌سازند تا بعضی کارهای هوشمندانه را انجام دهند!",
+   points: [
+    {ico:"🧠", text:"<strong>کارهای هوشمند:</strong> رایانه با کمک هوش مصنوعی می‌تواند صدا را بشناسد، تصویر را تشخیص دهد یا احتمال بارش باران را <strong>پیش‌بینی</strong> کند."},
+    {ico:"⚙️", text:"<strong>دستور و برنامه:</strong> ربات‌ها و ابزارهای هوشمند با برنامه و دستوری که انسان‌ها به آن‌ها می‌دهند کار می‌کنند."},
+    {ico:"❤️", text:"<strong>تفاوت با انسان:</strong> هوش مصنوعی بدن، قلب و احساس واقعی ندارد؛ او غذا نمی‌خورد، نمی‌خوابد و در حیاط بازی نمی‌کند!"}
+   ],
+   tip: "یادت باشد: هر وسیله برقی یا هر برنامه‌ای هوش مصنوعی نیست؛ فقط برنامه‌هایی که یاد می‌گیرند یا تشخیص می‌دهند هوشمندند."
+  },
+  "داده، نمونه و یادگیری": {
+   icon: "🍎",
+   lead: "رایانه برای اینکه چیزهای مختلف مثل گربه، پرنده یا میوه‌ها را بشناسد، باید اول نمونه‌های زیادی ببیند!",
+   points: [
+    {ico:"🖼️", text:"<strong>داده چیست؟</strong> به هر عکس، صدا، نوشته یا عددی که به رایانه می‌دهیم <strong>داده</strong> می‌گوییم."},
+    {ico:"🎨", text:"<strong>نمونه‌های گوناگون:</strong> اگر به برنامه عکس‌های زیادی از دایره‌ها یا سیب و موز نشان دهیم، یاد می‌گیرد آن‌ها را در گروه‌های جدا <strong>دسته‌بندی</strong> کند."},
+    {ico:"🔎", text:"<strong>تنوع مهم است:</strong> هرچه نمونه‌ها بیشتر و متنوع‌تر باشند، برنامه بهتر تفاوت بین آن‌ها را یاد می‌گیرد."}
+   ],
+   tip: "رایانه مثل یک دانش‌آموز کنجکاو است؛ با دیدن مثال‌های فراوان، ویژگی‌های هر چیز را یاد می‌گیرد."
+  },
+  "کاربردهای آشنا و تعامل": {
+   icon: "🎙️",
+   lead: "امروزه ابزارهای هوشمند در کارهای روزمره و خلاقانه به ما کمک می‌کنند؛ به شرطی که با آن‌ها درست صحبت کنیم!",
+   points: [
+    {ico:"🗣️", text:"<strong>دستیار صوتی:</strong> وقتی از دستیار صوتی می‌خواهیم آهنگی پخش کند، اول صدای ما را می‌شنود و تشخیص می‌دهد."},
+    {ico:"✏️", text:"<strong>کمک به خلاقیت:</strong> هوش مصنوعی می‌تواند در نوشتن یک داستان کوتاه درباره خرگوش یا ایده نقاشی کمک کند."},
+    {ico:"💬", text:"<strong>دستور روشن:</strong> جمله‌ای که برای برنامه می‌نویسیم <strong>دستور یا درخواست</strong> ماست. هرچه روشن‌تر باشد، جواب بهتری می‌گیریم."}
+   ],
+   tip: "اگر پاسخ برنامه برایت سخت و نامفهوم بود، خیلی راحت از او بخواه برایت ساده‌تر توضیح بدهد!"
+  },
+  "خطا، بررسی و اعتماد سنجیده": {
+   icon: "🧐",
+   lead: "هوش مصنوعی با همه هوشمندی‌اش، مثل انسان‌ها گاهی اشتباه می‌کند و همیشه جواب درست نمی‌دهد!",
+   points: [
+    {ico:"⚠️", text:"<strong>احتمال خطا:</strong> ممکن است برنامه عکس یک توپ و سیب را با هم اشتباه بگیرد یا جواب عجیبی بدهد."},
+    {ico:"👩‍🏫", text:"<strong>مشورت با بزرگ‌ترها:</strong> هر وقت پاسخ برنامه عجیب یا مشکوک بود، آرام می‌مانیم و از معلم یا پدر و مادر کمک می‌گیریم."},
+    {ico:"💡", text:"<strong>فکر کردن خودمان:</strong> نباید بدون فکر کردن، هر حرفی را که رایانه زد فوراً باور کنیم."}
+   ],
+   tip: "هوش مصنوعی دستیار ماست، نه رئیس ما! همیشه مغز خودت را به کار بینداز."
+  },
+  "ایمنی و حریم خصوصی": {
+   icon: "🛡️",
+   lead: "در دنیای دیجیتال باید مراقب رازها و اطلاعات شخصی خودمان و خانواده‌مان باشیم.",
+   points: [
+    {ico:"🔒", text:"<strong>اطلاعات خصوصی:</strong> نشانی خانه، شماره تلفن، عکس مدارک و رمزهای عبور را هرگز برای برنامه‌های ناشناس نفرست."},
+    {ico:"🌈", text:"<strong>سؤال‌های بی‌خطر:</strong> پرسیدن درباره رنگ مورد علاقه، داستان یا یک حیوان خیالی کاملاً بی‌خطر و خوب است."},
+    {ico:"🤝", text:"<strong>مهربانی:</strong> از ابزارهای هوشمند برای آزار دادن دیگران استفاده نمی‌کنیم."}
+   ],
+   tip: "رمز عبور مثل کلید خانه است؛ آن را در اختیار هیچ برنامه یا فرد ناشناسی قرار نده."
+  }
+ },
+ "2": {
+  "مفاهیم پایه و الگو": {
+   icon: "🧩",
+   lead: "هوش مصنوعی با پیدا کردن «الگوها» در میان اطلاعات، می‌تواند تشخیص دهد و پیش‌بینی کند.",
+   points: [
+    {ico:"🔄", text:"<strong>الگو چیست؟</strong> ویژگی یا نظمی که در چند نمونه تکرار می‌شود (مثلاً تکرار روزهای بارانی در یک جدول)."},
+    {ico:"📥", text:"<strong>داده و پاسخ:</strong> عکس‌ها یا اطلاعاتی که به برنامه می‌دهیم <strong>داده (ورودی)</strong> هستند و نتیجه تشخیص برنامه <strong>پاسخ (خروجی)</strong> است."},
+    {ico:"🎯", text:"<strong>تصمیم بر پایه الگو:</strong> برنامه با مقایسه نمونه جدید با الگوهایی که قبلاً یاد گرفته، نظر می‌دهد."}
+   ],
+   tip: "داده به سامانه داده می‌شود و پاسخ، نتیجه پردازش آن داده است."
+  },
+  "داده و آموزش": {
+   icon: "📊",
+   lead: "یادگیری یک برنامه هوشمند، کاملاً به کیفیت و تنوع داده‌هایی که به آن می‌دهیم بستگی دارد.",
+   points: [
+    {ico:"🏷️", text:"<strong>برچسب‌گذاری درست:</strong> برای اینکه برنامه گربه را از سگ تشخیص دهد، باید عکس‌ها با برچسب درست به آن داده شوند. برچسب غلط باعث یادگیری اشتباه می‌شود!"},
+    {ico:"🎵", text:"<strong>انواع داده:</strong> داده می‌تواند تصویر، عدد یا <strong>داده صوتی</strong> (مثل صدای ضبط‌شده یک پرنده) باشد."},
+    {ico:"🔍", text:"<strong>ویژگی و تنوع:</strong> ویژگی‌هایی مثل <strong>رنگ و شکل</strong> به دسته‌بندی میوه‌ها کمک می‌کنند و تنوع نمونه‌ها یادگیری را کامل‌تر می‌کند."}
+   ],
+   tip: "اگر به برنامه اطلاعات اشتباه بدهیم، یادگیری آن هم نادرست خواهد بود."
+  },
+  "کاربردها و تعامل هوشمند": {
+   icon: "🗺️",
+   lead: "هوش مصنوعی در بسیاری از ابزارهای اطراف ما پنهان است و به ما پیشنهاد یا کمک می‌دهد.",
+   points: [
+    {ico:"🚗", text:"<strong>نقشه‌های هوشمند:</strong> با بررسی فاصله و وضعیت ترافیک، بهترین مسیر را پیشنهاد می‌دهند."},
+    {ico:"🎤", text:"<strong>تشخیص گفتار و پیام:</strong> تبدیل حرف‌های گفته‌شده به نوشته و جدا کردن ایمیل‌های مشکوک از نمونه‌های هوش مصنوعی هستند."},
+    {ico:"✍️", text:"<strong>درخواست دقیق:</strong> به جای نوشتن «چیزی بگو»، دقیق بنویس: «سه راه ساده برای صرفه‌جویی در آب پیشنهاد بده»."}
+   ],
+   tip: "خروجی هوش مصنوعی می‌تواند متن، تصویر، صدا یا یک پیشنهاد مفید باشد."
+  },
+  "خطا، واقعیت و بررسی": {
+   icon: "🔎",
+   lead: "همه چیزهایی که هوش مصنوعی می‌سازد یا می‌گوید، لزوماً واقعی و بی‌نقص نیست!",
+   points: [
+    {ico:"🦄", text:"<strong>تصویرهای خیالی:</strong> ابزارهای تصویرساز می‌توانند عکس حیوانی را بسازند که اصلاً در واقعیت وجود ندارد."},
+    {ico:"❄️", text:"<strong>محدودیت آموزش:</strong> برنامه‌ای که فقط عکس‌های روز آفتابی را دیده، ممکن است در عکس‌های برفی اشتباه کند."},
+    {ico:"📚", text:"<strong>راستی‌آزمایی:</strong> برای سؤال‌های مهم، همیشه پاسخ برنامه را با کتاب یا منبع معتبر مقایسه کن."}
+   ],
+   tip: "انسان تجربه، احساس و قضاوت دارد؛ هوش مصنوعی فقط یک ابزار ساخته دست انسان است."
+  },
+  "ایمنی و مسئولیت‌پذیری": {
+   icon: "🤝",
+   lead: "استفاده درست از هوش مصنوعی یعنی احترام به حریم خصوصی و کمک گرفتن برای یادگیری واقعی.",
+   points: [
+    {ico:"📸", text:"<strong>اجازه گرفتن:</strong> عکس یا مشخصات دوستان را بدون اجازه آن‌ها در ابزارهای هوشمند وارد نمی‌کنیم."},
+    {ico:"📝", text:"<strong>تکلیف مدرسه:</strong> از هوش مصنوعی برای راهنمایی ایده می‌گیریم، اما متن را می‌خوانیم و با فهم خودمان می‌نویسیم؛ نه کپی بدون خواندن!"},
+    {ico:"🚨", text:"<strong>مراقبت از رمزها:</strong> اگر برنامه‌ای نشانی خانه یا رمز خواست، چیزی نمی‌فرستیم و به خانواده یا معلم می‌گوییم."}
+   ],
+   tip: "هدف استفاده از هوش مصنوعی این است که خودمان باهوش‌تر شویم، نه اینکه دیگر فکر نکنیم!"
+  }
+ },
+ "3": {
+  "مفاهیم پایه و یادگیری ماشین": {
+   icon: "⚙️",
+   lead: "یادگیری ماشین یکی از مهم‌ترین روش‌های هوش مصنوعی است که به برنامه‌ها اجازه می‌دهد از داده‌ها الگو یاد بگیرند.",
+   points: [
+    {ico:"🤖", text:"<strong>تعریف هوش مصنوعی:</strong> فناوری ساخت برنامه‌هایی برای انجام وظایف هوشمندانه مثل یادگیری، تشخیص و پیش‌بینی."},
+    {ico:"📈", text:"<strong>یادگیری ماشین:</strong> به جای اینکه تمام قوانین را دانه به دانه بنویسیم، برنامه خودش از نمونه‌ها الگو یاد می‌گیرد."},
+    {ico:"🌦️", text:"<strong>پیش‌بینی احتمالی:</strong> پیش‌بینی یعنی برآورد یک نتیجه محتمل بر پایه داده‌های موجود (نه خبر قطعی از آینده)."}
+   ],
+   tip: "یادگیری ماشین بدون داده و نمونه کار نمی‌کند؛ داده سوختِ یادگیری هوش مصنوعی است."
+  },
+  "داده، ویژگی و الگو": {
+   icon: "🧬",
+   lead: "برای شناخت دقیق پدیده‌ها، سامانه هوشمند داده‌ها را بر اساس «ویژگی‌ها» و «الگوها» تحلیل می‌کند.",
+   points: [
+    {ico:"🔢", text:"<strong>انواع داده:</strong> داده می‌تواند تصویری، صوتی، متنی یا <strong>عددی</strong> (مثل دمای ثبت‌شده هر روز) باشد."},
+    {ico:"🏷️", text:"<strong>ویژگی‌ها (Features):</strong> مشخصه‌هایی مانند <strong>رنگ و شکل</strong> که برای تشخیص یک میوه یا شیء به کار می‌روند."},
+    {ico:"🔍", text:"<strong>تشخیص الگو:</strong> پیدا کردن شباهت‌ها و نظم‌های تکرارشونده در میان داده‌های گوناگون."}
+   ],
+   tip: "مجموعه آموزشی خوب باید شامل نمونه‌های متنوع از گروه‌های مختلف با برچسب درست باشد."
+  },
+  "ارزیابی، دقت و سوگیری": {
+   icon: "⚖️",
+   lead: "یک مدل هوش مصنوعی را باید با داده‌های تازه آزمایش کنیم تا مطمئن شویم عادلانه و دقیق کار می‌کند.",
+   points: [
+    {ico:"🧪", text:"<strong>داده آزمایشی:</strong> جدا کردن داده‌های آزمایشی از آموزشی نشان می‌دهد برنامه روی نمونه‌های ندیده چقدر خطا دارد (مثلاً در ۱۰ نمونه، ۸ درست یعنی ۲ خطا)."},
+    {ico:"⚠️", text:"<strong>سوگیری (Bias):</strong> اگر داده‌های آموزشی یک گروه خیلی بیشتر از بقیه باشد (مثلاً فقط یک نژاد سگ یا فقط گربه‌های خانگی)، مدل در موارد دیگر ضعیف و ناعادلانه عمل می‌کند."},
+    {ico:"🕵️", text:"<strong>منابع ساختگی:</strong> گاهی مدل منبعی معرفی می‌کند که وجود ندارد؛ همیشه باید صحت آن را بررسی کرد."}
+   ],
+   tip: "ارزیابی منصفانه یعنی آزمودن ابزار با نمونه‌های متنوع از شرایط و گروه‌های گوناگون."
+  },
+  "کاربرد و طراحی درخواست": {
+   icon: "✨",
+   lead: "کیفیت پاسخی که از هوش مصنوعی می‌گیریم، به شفافیت درخواست (پرامپت) ما بستگی دارد.",
+   points: [
+    {ico:"🎯", text:"<strong>درخواست حرفه‌ای:</strong> مشخص کردن <strong>موضوع، هدف و شکل پاسخ</strong> (مثلاً فهرست یا داستان کوتاه) خروجی را بسیار مفیدتر می‌کند."},
+    {ico:"📚", text:"<strong>سامانه پیشنهاددهنده:</strong> برنامه‌هایی که با دیدن علاقه‌ها و داده‌های قبلی ما، کتاب یا فیلم پیشنهاد می‌دهند."},
+    {ico:"🧐", text:"<strong>تطابق با هدف:</strong> گاهی پاسخ هوش مصنوعی طولانی و زیباست اما به سؤال ما ربطی ندارد؛ همیشه آن را با هدفت بسنج."}
+   ],
+   tip: "یک درخواست روشن و دقیق، نیمی از راه رسیدن به پاسخ درست است."
+  },
+  "ایمنی، اخلاق و مسئولیت": {
+   icon: "🧭",
+   lead: "انسان همیشه مسئول تصمیم نهایی است؛ هوش مصنوعی نه احساس دارد و نه مسئولیت اخلاقی.",
+   points: [
+    {ico:"💬", text:"<strong>تفاوت زبان و احساس:</strong> هوش مصنوعی می‌تواند جمله‌های مهربانانه بنویسد، اما این به معنی تجربه واقعی شادی و غم نیست."},
+    {ico:"🔐", text:"<strong>ایمنی دیجیتال:</strong> استفاده از ابزارهای شناخته‌شده با راهنمایی بزرگ‌ترها و پرهیز از باز کردن لینک‌های ناشناس."},
+    {ico:"👩‍🏫", text:"<strong>نقش انسان:</strong> اگر پاسخ مدل با نظر معلم فرق داشت، دلیل‌ها را بررسی و گفت‌وگو می‌کنیم؛ مسئولیت نهایی با ماست."}
+   ],
+   tip: "از هوش مصنوعی برای ایده گرفتن استفاده کن، اما بازبینی و تصمیم نهایی را خودت انجام بده."
+  }
+ },
+ "4": {
+  "یادگیری ماشین و داده": {
+   icon: "🧠",
+   lead: "یادگیری ماشین شاخه‌ای از هوش مصنوعی است که با استفاده از داده‌های برچسب‌خورده و ویژگی‌ها، الگوها را کشف می‌کند.",
+   points: [
+    {ico:"🏷️", text:"<strong>برچسب (Label):</strong> نوشتن واژه «گربه» یا «سگ» کنار عکس‌ها مشخص می‌کند هر نمونه به کدام گروه تعلق دارد."},
+    {ico:"📐", text:"<strong>ویژگی (Feature):</strong> مشخصه‌های قابل اندازه‌گیری یا مشاهده مانند رنگ و شکل که به شناسایی نمونه کمک می‌کنند."},
+    {ico:"🌦️", text:"<strong>پیش‌بینی مبتنی بر داده:</strong> برآورد احتمال بارش با تحلیل داده‌های هواشناسی گذشته، نمونه‌ای از پیش‌بینی است."}
+   ],
+   tip: "تنوع داده‌ها (زاویه‌ها و نورهای مختلف) باعث می‌شود مدل به جای حفظ کردن یک عکس، مفهوم واقعی را یاد بگیرد."
+  },
+  "ارزیابی، خطا و سوگیری": {
+   icon: "📉",
+   lead: "عملکرد خوب روی داده‌های آموزشی کافی نیست؛ مدل باید روی داده‌های تازه و شرایط واقعی آزموده شود.",
+   points: [
+    {ico:"🎯", text:"<strong>سنجش خطا:</strong> اگر مدلی از ۲۰ تصویر، ۱۵ مورد را درست تشخیص دهد، یعنی ۵ خطا داشته است. باید در شرایط مختلف (مثل نور کم و زیاد) سنجیده شود."},
+    {ico:"📌", text:"<strong>وابستگی به آموزش:</strong> اگر مدل روی نمونه‌های آموزشی عالی و روی نمونه‌های تازه ضعیف باشد، بیش از حد به داده‌های آموزشی وابسته شده است."},
+    {ico:"⚖️", text:"<strong>سوگیری داده:</strong> کم بودن نمونه از یک گروه خاص در داده‌های آموزشی، باعث عملکرد ضعیف و نابرابر مدل برای آن گروه می‌شود."}
+   ],
+   tip: "همیشه مدل را با داده‌هایی که قبلاً ندیده آزمایش کن تا میزان تعمیم‌پذیری آن مشخص شود."
+  },
+  "طراحی درخواست و کاربردها": {
+   icon: "🛠️",
+   lead: "هوش مصنوعی کاربردهای متنوعی از دسته‌بندی و تشخیص گفتار تا تولید محتوا دارد.",
+   points: [
+    {ico:"📂", text:"<strong>دسته‌بندی و تشخیص گفتار:</strong> جدا کردن پیام‌های «مهم» و «غیرمهم» یک دسته‌بندی است و تبدیل صدا به متن، تشخیص گفتار نام دارد."},
+    {ico:"🎨", text:"<strong>تولید محتوا:</strong> مدل‌های مولد می‌توانند بر اساس موضوع پیشنهادی، پیش‌نویس داستان یا تصویر بسازند."},
+    {ico:"👥", text:"<strong>تعیین مخاطب و جزئیات:</strong> وقتی می‌گویی «برای کلاس چهارم، سه راهکار کوتاه بنویس»، مخاطب، تعداد و سطح توضیح را دقیق مشخص کرده‌ای."}
+   ],
+   tip: "هرچه درخواست تو دقیق‌تر باشد (موضوع، مخاطب و قالب)، نتیجه کاربردی‌تری می‌گیری."
+  },
+  "راستی‌آزمایی و اعتماد سنجیده": {
+   icon: "🔬",
+   lead: "مدل‌های هوش مصنوعی ممکن است اطلاعات یا منابع علمی ساختگی تولید کنند که ظاهر قانع‌کننده‌ای دارند.",
+   points: [
+    {ico:"📖", text:"<strong>مقایسه با منابع معتبر:</strong> پاسخ‌های علمی هوش مصنوعی را حتماً با کتاب درسی یا منابع علمی معتبر بررسی کن."},
+    {ico:"🔍", text:"<strong>بررسی ارجاع‌ها:</strong> ممکن است نام کتاب یا منبعی که هوش مصنوعی معرفی می‌کند اصلاً وجود نداشته باشد!"},
+    {ico:"🗣️", text:"<strong>گفت‌وگوی علمی:</strong> در صورت تفاوت پاسخ هوش مصنوعی با نظر معلم، شواهد و دلیل‌های هر دو را بررسی کن."}
+   ],
+   tip: "اعتماد کورکورانه به پاسخ رایانه ممنوع؛ راستی‌آزمایی نشانه‌ی تفکر علمی است."
+  },
+  "ایمنی، حریم خصوصی و اخلاق": {
+   icon: "🛡️",
+   lead: "حفظ حریم خصوصی، صداقت در انجام تکالیف و شفافیت درباره محتوای تولیدشده، اصول کلیدی شهروندی دیجیتال‌اند.",
+   points: [
+    {ico:"🔐", text:"<strong>حفاظت از داده‌های خصوصی:</strong> رمز عبور و نشانی خانه اطلاعات خصوصی هستند و نباید در ابزارهای ناشناس وارد شوند."},
+    {ico:"✍️", text:"<strong>صداقت علمی:</strong> اگر هوش مصنوعی متنی نوشت، آن را بخوان، بررسی کن و با درک و زبان خودت بازنویسی کن."},
+    {ico:"🏷️", text:"<strong>شفافیت:</strong> هنگام استفاده از تصویر ساخته‌شده با هوش مصنوعی، مشخص کن که با ابزار هوشمند ساخته شده است."}
+   ],
+   tip: "مسئولیت نهایی انتخاب و استفاده از خروجی هوش مصنوعی همیشه بر عهده انسان است."
+  }
+ },
+ "5": {
+  "مفاهیم مدل و انواع مسئله": {
+   icon: "🧩",
+   lead: "در یادگیری ماشین، مدل با یادگیری الگو از داده‌ها، مسائل متفاوتی مثل پیش‌بینی عددی، دسته‌بندی و تشخیص ناهنجاری را حل می‌کند.",
+   points: [
+    {ico:"🔢", text:"<strong>پیش‌بینی عددی (رگرسیون):</strong> زمانی که خروجی یک مقدار عددی پیوسته مانند قیمت تخمینی یا دما باشد."},
+    {ico:"🗂️", text:"<strong>دسته‌بندی (Classification):</strong> نسبت دادن هر نمونه به یکی از برچسب‌های مشخص مانند «هرزنامه» یا «عادی»."},
+    {ico:"🚨", text:"<strong>تشخیص ناهنجاری:</strong> شناسایی موارد غیرعادی که با الگوی معمول تفاوت دارند (مثل یک تراکنش بانکی مشکوک)."}
+   ],
+   tip: "مدل هوش مصنوعی سامانه‌ای است که الگوهای آموخته‌شده را برای تولید خروجی روی داده‌های جدید به کار می‌گیرد."
+  },
+  "ارزیابی، تعمیم و بیش‌برازش": {
+   icon: "📈",
+   lead: "هدف اصلی یادگیری ماشین «تعمیم» است؛ یعنی مدل بتواند روی داده‌های جدید و ندیده نیز عملکرد خوبی داشته باشد.",
+   points: [
+    {ico:"🧪", text:"<strong>جداسازی داده‌ها:</strong> داده آموزشی برای یادگیری و داده آزمایشی (جداگانه) برای سنجش عملکرد واقعی مدل به کار می‌رود."},
+    {ico:"⚠️", text:"<strong>بیش‌برازش (Overfitting):</strong> وقتی مدل داده‌های آموزشی را بیش از حد حفظ می‌کند (مثلاً ۹۸٪ دقت در آموزش) اما روی داده تازه ضعیف است (مثلاً ۶۰٪ در آزمون)."},
+    {ico:"🌈", text:"<strong>تنوع داده‌ها:</strong> اگر مدل فقط گربه‌های سفید را ببیند، در تشخیص گربه‌های رنگ‌های دیگر دچار خطا می‌شود."}
+   ],
+   tip: "حفظ کردن پاسخ‌ها یادگیری نیست؛ تعمیم یعنی یادگیری الگویی که در موقعیت‌های تازه هم کار کند."
+  },
+  "سوگیری و تحلیل خطا": {
+   icon: "⚖️",
+   lead: "ثبت و تحلیل خطاها و بررسی عملکرد مدل برای گروه‌های مختلف، کلید ساخت سامانه‌های منصفانه است.",
+   points: [
+    {ico:"👥", text:"<strong>ارزیابی تفکیکی:</strong> اگر مدلی برای یک گروه خاص خطای بیشتری دارد، باید توازن داده‌ها و عملکرد هر گروه را جداگانه بررسی کرد."},
+    {ico:"📝", text:"<strong>تحلیل خطا:</strong> ثبت خطاها کمک می‌کند بفهمیم مدل دقیقاً در چه شرایطی اشتباه می‌کند."},
+    {ico:"📊", text:"<strong>پرهیز از قضاوت سطحی:</strong> یک نمونه موفق به‌تنهایی معیار کافی برای قضاوت درباره کیفیت یک ابزار نیست."}
+   ],
+   tip: "گردآوری نمونه‌های متنوع و متوازن از همه گروه‌ها، سوگیری داده را کاهش می‌دهد."
+  },
+  "طراحی درخواست و هوش مصنوعی مولد": {
+   icon: "✨",
+   lead: "هوش مصنوعی مولد می‌تواند محتوای تازه بسازد و با مهندسی پرامپت دقیق، خروجی‌های بسیار ساختارمندتری ارائه می‌دهد.",
+   points: [
+    {ico:"🎨", text:"<strong>هوش مصنوعی مولد:</strong> توانایی تولید متن، تصویر یا صدای جدید بر اساس دستور کاربر."},
+    {ico:"📋", text:"<strong>اجزای درخواست مؤثر:</strong> تعیین <strong>مخاطب، سطح توضیح و قالب پاسخ</strong> (مثلاً جدول یا ۵ مورد فهرست‌وار)."},
+    {ico:"🎯", text:"<strong>تناسب با نیاز:</strong> مشخص کردن قالب باعث می‌شود خروجی دقیقاً مطابق نیاز ما تنظیم شود."}
+   ],
+   tip: "درخواست کامل به مدل می‌گوید: «برای چه کسی»، «درباره چه چیزی» و «در چه قالبی» پاسخ بسازد."
+  },
+  "راستی‌آزمایی و امانت علمی": {
+   icon: "📚",
+   lead: "در کارهای علمی و پژوهشی، طول پاسخ نشانه درستی آن نیست و ثبت و بررسی منابع اصلی ضروری است.",
+   points: [
+    {ico:"🔍", text:"<strong>بررسی نقل‌قول‌ها:</strong> مدل ممکن است نقل‌قول یا نام نویسنده را اشتباه یا ساختگی بیان کند؛ همیشه به منبع اصلی مراجعه کن."},
+    {ico:"📏", text:"<strong>کیفیت به جای کمیت:</strong> یک پاسخ بسیار طولانی می‌تواند نادرست یا نامرتبط باشد."},
+    {ico:"📑", text:"<strong>ثبت منابع:</strong> ثبت منابع مسیر رسیدن به اطلاعات را شفاف و قابل راستی‌آزمایی می‌کند."}
+   ],
+   tip: "هوش مصنوعی دستیار پژوهش است، نه جایگزین مطالعه منابع معتبر."
+  },
+  "ایمنی و مسئولیت‌پذیری": {
+   icon: "🛡️",
+   lead: "حفظ حریم خصوصی، احترام به اعتبار دیگران و پذیرش مسئولیت انسانی در استفاده از هوش مصنوعی حیاتی است.",
+   points: [
+    {ico:"🔒", text:"<strong>حفاظت از اطلاعات هویتی:</strong> از بارگذاری تصویر مدارک شناسایی، رمزها یا شماره تماس دیگران در ابزارها خودداری کن."},
+    {ico:"🤝", text:"<strong>اخلاق ارتباطی:</strong> هرگز از هوش مصنوعی برای ساخت شایعه یا آسیب زدن به همکلاسی‌ها استفاده نکن."},
+    {ico:"👤", text:"<strong>مسئولیت انسانی:</strong> ایده را با دانش خودت بسنج و نسخه نهایی را مسئولانه آماده کن."}
+   ],
+   tip: "ابزار تصمیم نمی‌گیرد؛ این انسان است که انتخاب می‌کند و مسئولیت نتیجه را می‌پذیرد."
+  }
+ },
+ "6": {
+  "ارزیابی مدل و تعمیم": {
+   icon: "📐",
+   lead: "ارزیابی اصولی مدل نیازمند جداسازی دقیق داده‌های آموزشی، اعتبارسنجی و آزمایشی و توجه به تغییر شرایط واقعی است.",
+   points: [
+    {ico:"🔄", text:"<strong>تعمیم‌پذیری و بیش‌برازش:</strong> تعمیم یعنی عملکرد خوب روی داده‌های ندیده؛ شکاف زیاد بین دقت آموزش و آزمون نشانه بیش‌برازش است."},
+    {ico:"🧪", text:"<strong>اعتبارسنجی در برابر آزمون نهایی:</strong> مجموعه اعتبارسنجی (Validation) برای تنظیم مدل است و داده آزمایشی (Test) باید مستقل بماند تا ارزیابی خوش‌بینانه نشود."},
+    {ico:"🌍", text:"<strong>تغییر توزیع داده:</strong> تفاوت داده‌های محیط واقعی با داده‌های آموزشی می‌تواند باعث افت عملکرد مدل شود."}
+   ],
+   tip: "استفاده مکرر از داده آزمایشی برای تنظیم مدل، استقلال آن را از بین می‌برد."
+  },
+  "انواع مسئله و یادگیری": {
+   icon: "🧠",
+   lead: "مسائل یادگیری ماشین بر اساس نوع داده و خروجی به دسته‌هایی مانند یادگیری نظارت‌شده، بدون نظارت، دسته‌بندی و رگرسیون تقسیم می‌شوند.",
+   points: [
+    {ico:"🏷️", text:"<strong>یادگیری نظارت‌شده:</strong> آموزش مدل با داده‌هایی که از قبل برچسب یا پاسخ درست دارند (مثل عکس‌های برچسب‌دار گربه و سگ)."},
+    {ico:"🌌", text:"<strong>یادگیری بدون نظارت:</strong> کشف الگوها و گروه‌های پنهان در داده‌های بدون برچسب."},
+    {ico:"📊", text:"<strong>دسته‌بندی و رگرسیون:</strong> تشخیص هرزنامه یک مسئله <strong>دسته‌بندی</strong> و پیش‌بینی دمای فردا یک مسئله <strong>رگرسیون (پیش‌بینی عددی)</strong> است."}
+   ],
+   tip: "نوع خروجی مورد انتظار (برچسب دسته‌ای یا عدد پیوسته) نوع مسئله را مشخص می‌کند."
+  },
+  "عدالت، سوگیری و معیارها": {
+   icon: "⚖️",
+   lead: "دقت کلی به‌تنهایی تصویر کاملی از عملکرد مدل نمی‌دهد؛ بررسی عدالت و نرخ خطا در گروه‌های مختلف ضروری است.",
+   points: [
+    {ico:"📉", text:"<strong>محدودیت دقت کلی:</strong> در داده‌های نامتوازن، میانگین دقت کلی می‌تواند خطای بالا در گروه اقلیت را پنهان کند."},
+    {ico:"👥", text:"<strong>گزارش تفکیکی گروه‌ها:</strong> عملکرد و خطاهای مدل باید برای هر گروه به‌صورت جداگانه بررسی و مقایسه شود."},
+    {ico:"🏛️", text:"<strong>تصمیم‌های حساس:</strong> در کاربردهایی مثل پذیرش افراد، وجود نظارت انسانی، شفافیت و امکان اعتراض ضروری است."}
+   ],
+   tip: "کم‌نمایندگی یک گروه در داده‌های آموزشی مستقیماً به خطای بیشتر برای همان گروه منجر می‌شود."
+  },
+  "طراحی درخواست و کاربردها": {
+   icon: "💡",
+   lead: "مهندسی پرامپت دقیق، کیفیت خروجی مدل‌های مولد را افزایش می‌دهد، اما نیاز به بررسی خروجی را از بین نمی‌برد.",
+   points: [
+    {ico:"✍️", text:"<strong>پرامپت ساختارمند:</strong> مشخص کردن مخاطب، تعداد بندها، لحن و درخواست مثال (مثلاً در ۴ بند ساده برای پایه ششم با یک مثال)."},
+    {ico:"⚡", text:"<strong>ماهیت هوش مصنوعی مولد:</strong> محتوای تازه تولید می‌کند، اما تولید متن روان به معنی تضمین صحت علمی آن نیست."}
+   ],
+   tip: "هرچه محدودیت‌ها و قالب خروجی در پرامپت روشن‌تر باشند، خطای برداشت مدل کمتر می‌شود."
+  },
+  "راستی‌آزمایی، شفافیت و اخلاق": {
+   icon: "🛡️",
+   lead: "در عصر هوش مصنوعی، شناخت توهم مدل، حفاظت از حریم خصوصی، امانت علمی و پاسخ‌گویی انسانی اهمیت حیاتی دارند.",
+   points: [
+    {ico:"🌀", text:"<strong>توهم مدل (Hallucination):</strong> تولید اطلاعات یا منابع علمی ناموجود که بسیار قانع‌کننده به نظر می‌رسند."},
+    {ico:"🔒", text:"<strong>ناشناس‌سازی و شفافیت:</strong> حذف اطلاعات هویتی پیش از استفاده از داده‌ها، اعلام تولید محتوا با هوش مصنوعی و بیان محدودیت‌های ابزار."},
+    {ico:"⚖️", text:"<strong>حوزه‌های حساس و مسئولیت:</strong> در مسائل پزشکی و حقوقی نباید به مدل تکیه کرد و مسئولیت نهایی استفاده از خروجی همیشه با انسان یا سازمان است."}
+   ],
+   tip: "در پژوهش‌ها، ذکر کمک هوش مصنوعی در کنار بررسی و ارجاع به منابع اصلی نشان‌دهنده امانت علمی است."
+  }
+ }
+};
+
+const bank = {
+ "1":[
+  {t:"مفاهیم پایه هوش مصنوعی",q:"هوش مصنوعی یعنی چه؟","o":["توانایی رایانه برای انجام بعضی کارهای هوشمندانه","یک نوع مداد رنگی","یک خوراکی خوشمزه","یک وسیله ورزشی"],"a":0,"e":"هوش مصنوعی به رایانه کمک می‌کند بعضی کارها مانند تشخیص تصویر یا پاسخ‌دادن را انجام دهد."},
+  {t:"مفاهیم پایه هوش مصنوعی",q:"کدام کار را هوش مصنوعی می‌تواند انجام دهد؟","o":["کمک به تشخیص صدای ما","خوردن صبحانه","دویدن در حیاط","خوابیدن در تخت"],"a":0,"e":"برخی ابزارهای هوشمند می‌توانند صدا را تشخیص دهند؛ اما بدن و احساس انسانی ندارند."},
+  {t:"مفاهیم پایه هوش مصنوعی",q:"کدام گزینه یک ربات یا ابزار هوشمند را بهتر توصیف می‌کند؟","o":["وسیله‌ای که با برنامه و دستور کار می‌کند","موجودی که همیشه احساس دارد","وسیله‌ای که هیچ‌وقت خاموش نمی‌شود","انسانی با لباس فلزی"],"a":0,"e":"ربات‌ها و ابزارهای هوشمند با برنامه و دستور کار می‌کنند."},
+  {t:"مفاهیم پایه هوش مصنوعی",q:"کدام مورد نمونه پیش‌بینی است؟","o":["برنامه با دیدن اطلاعات هوا، احتمال باران را نشان دهد","پاک‌کن لکه مداد را پاک کند","چراغ با کلید روشن شود","دفتر ورق بخورد"],"a":0,"e":"پیش‌بینی یعنی برآورد آنچه ممکن است در آینده رخ دهد."},
+  {t:"مفاهیم پایه هوش مصنوعی",q:"کدام جمله درست است؟","o":["هوش مصنوعی را انسان‌ها می‌سازند و آموزش می‌دهند","هوش مصنوعی خودش به دنیا می‌آید","هر برنامه‌ای هوش مصنوعی است","هوش مصنوعی هیچ‌وقت به داده نیاز ندارد"],"a":0,"e":"انسان‌ها ابزارهای هوش مصنوعی را طراحی می‌کنند و برای کارکردشان داده و دستور فراهم می‌کنند."},
+
+  {t:"داده، نمونه و یادگیری",q:"یک رایانه برای یادگرفتن نمونه‌های گربه به چه چیزی نیاز دارد؟","o":["نمونه‌ها و تصویرهای گربه","فقط یک لیوان آب","یک کفش","صدای زنگ مدرسه"],"a":0,"e":"نمونه‌ها و داده‌ها به سامانه کمک می‌کنند ویژگی‌های گربه را یاد بگیرد."},
+  {t:"داده، نمونه و یادگیری",q:"اگر به یک برنامه چند تصویر از سیب و موز نشان دهیم، ممکن است چه چیزی یاد بگیرد؟","o":["فرق سیب و موز را تشخیص دهد","پرواز کند","غذا بخورد","به مدرسه برود"],"a":0,"e":"برنامه می‌تواند از نمونه‌ها الگوها را یاد بگیرد و میوه‌ها را دسته‌بندی کند."},
+  {t:"داده، نمونه و یادگیری",q:"وقتی یک برنامه چند عکس از پرنده می‌بیند و آن‌ها را پرنده تشخیص می‌دهد، از چه چیزی کمک گرفته است؟","o":["نمونه‌هایی که دیده است","مدادش","کفش‌هایش","صدای زنگ"],"a":0,"e":"برنامه از نمونه‌ها کمک می‌گیرد تا ویژگی‌های پرنده را بشناسد."},
+  {t:"داده، نمونه و یادگیری",q:"کدام مورد می‌تواند یک داده برای رایانه باشد؟","o":["یک عکس","یک بالش واقعی برای خوابیدن رایانه","یک خوراکی برای خوردن","یک بازی در حیاط"],"a":0,"e":"عکس، صدا، نوشته و عدد می‌توانند داده باشند."},
+  {t:"داده، نمونه و یادگیری",q:"برای اینکه برنامه شکل‌های دایره را بشناسد، چه چیزی کمکش می‌کند؟","o":["دیدن نمونه‌های گوناگون دایره","شنیدن صدای باران","دیدن فقط یک کفش","خاموش بودن صفحه"],"a":0,"e":"نمونه‌های متنوع به برنامه کمک می‌کنند ویژگی شکل را یاد بگیرد."},
+  {t:"داده، نمونه و یادگیری",q:"اگر دو تصویر از یک حیوان متفاوت باشند، برنامه برای یادگیری بهتر به چه چیزی نیاز دارد؟","o":["نمونه‌های بیشتری از همان حیوان و حیوانات دیگر","فقط یک صدای بلند","یک لیوان آب","خاموش‌کردن رایانه"],"a":0,"e":"نمونه‌های متنوع به مقایسه و تشخیص بهتر کمک می‌کنند."},
+  {t:"داده، نمونه و یادگیری",q:"کدام گزینه می‌تواند به دسته‌بندی کمک کند؟","o":["گذاشتن عکس‌های میوه در گروه‌های سیب و موز","ریختن همه عکس‌ها در یک پوشه بی‌نام","خاموش کردن رایانه","پاک کردن همه نمونه‌ها"],"a":0,"e":"دسته‌بندی یعنی قرار دادن چیزهای مشابه در گروه‌های جداگانه."},
+
+  {t:"کاربردهای آشنا و تعامل",q:"کدام وسیله می‌تواند از هوش مصنوعی استفاده کند؟","o":["یک دستیار صوتی که به سؤال پاسخ می‌دهد","یک قاشق ساده","یک توپ معمولی","یک دفتر نقاشی"],"a":0,"e":"دستیار صوتی می‌تواند با کمک هوش مصنوعی گفتار را تشخیص دهد و پاسخ بدهد."},
+  {t:"کاربردهای آشنا و تعامل",q:"اگر از دستیار صوتی بخواهیم آهنگی پخش کند، او ابتدا باید چه چیزی را انجام دهد؟","o":["صدای درخواست ما را تشخیص دهد","غذا بخورد","کفش بپوشد","به مدرسه برود"],"a":0,"e":"دستیار صوتی باید گفتار یا فرمان ما را دریافت و تشخیص دهد."},
+  {t:"کاربردهای آشنا و تعامل",q:"اگر پاسخ برنامه برایت نامفهوم بود، چه کار بهتری می‌توانی انجام دهی؟","o":["بخواهی ساده‌تر توضیح دهد","همان را بدون فهمیدن حفظ کنی","رمزت را برایش بفرستی","برنامه را حتماً درست بدانی"],"a":0,"e":"می‌توانی درخواست توضیح ساده‌تر کنی و در صورت نیاز از معلم کمک بگیری."},
+  {t:"کاربردهای آشنا و تعامل",q:"آیا هوش مصنوعی می‌تواند به نقاشی یا داستان‌نویسی کمک کند؟","o":["بله، می‌تواند ایده یا نمونه بسازد","نه، هیچ‌وقت","فقط با مداد واقعی","فقط هنگام خواب"],"a":0,"e":"برخی ابزارها می‌توانند برای ساخت تصویر، متن یا ایده کمک کنند."},
+  {t:"کاربردهای آشنا و تعامل",q:"وقتی از برنامه می‌خواهیم «یک داستان درباره خرگوش بنویس»، این جمله چیست؟","o":["دستور یا درخواست ما","یک باتری","یک تصویر","یک بلندگو"],"a":0,"e":"درخواست یا دستور متنی که به ابزار می‌دهیم، راهنمای انجام کار است."},
+  {t:"کاربردهای آشنا و تعامل",q:"چرا بهتر است درخواستمان از هوش مصنوعی روشن باشد؟","o":["تا ابزار بهتر بفهمد چه می‌خواهیم","تا رایانه سنگین‌تر شود","تا باتری رنگی شود","تا اینترنت خاموش شود"],"a":0,"e":"درخواست روشن کمک می‌کند پاسخ به نیاز ما نزدیک‌تر باشد."},
+
+  {t:"خطا، بررسی و اعتماد سنجیده",q:"آیا هوش مصنوعی همیشه پاسخ درست می‌دهد؟","o":["نه، گاهی اشتباه می‌کند","بله، همیشه درست می‌گوید","هیچ‌وقت پاسخ نمی‌دهد","فقط شب‌ها درست می‌گوید"],"a":0,"e":"هوش مصنوعی ممکن است اشتباه کند؛ پس باید پاسخ‌هایش بررسی شوند."},
+  {t:"خطا، بررسی و اعتماد سنجیده",q:"اگر یک برنامه هوشمند پاسخ عجیبی داد، چه کار کنیم؟","o":["از معلم یا بزرگ‌تر کمک بگیریم و پاسخ را بررسی کنیم","هرچه گفت فوراً باور کنیم","رمزهای خود را برایش بفرستیم","دیگر فکر نکنیم"],"a":0,"e":"بررسی پاسخ و کمک گرفتن از بزرگ‌ترها، رفتار درست و ایمن است."},
+  {t:"خطا، بررسی و اعتماد سنجیده",q:"اگر یک برنامه عکس توپ و سیب را اشتباه تشخیص داد، چه نتیجه‌ای می‌گیریم؟","o":["ممکن است برنامه خطا کند","برنامه همیشه درست است","عکس‌ها واقعی نیستند","رایانه دیگر کار نمی‌کند"],"a":0,"e":"برنامه‌ها هم ممکن است در تشخیص تصویر اشتباه کنند."},
+  {t:"خطا، بررسی و اعتماد سنجیده",q:"اگر برنامه جواب اشتباه داد، بهترین واکنش چیست؟","o":["آرام بمانیم، بررسی کنیم و دوباره سؤال کنیم","عصبانی شویم و اطلاعات خصوصی بدهیم","همیشه جوابش را قبول کنیم","دیگر از هیچ‌کس کمک نگیریم"],"a":0,"e":"اشتباه بخشی از یادگیری است؛ باید پاسخ را بررسی و در صورت نیاز اصلاح کنیم."},
+
+  {t:"ایمنی و حریم خصوصی",q:"کدام اطلاعات را نباید برای یک ابزار ناشناس بفرستیم؟","o":["نشانی خانه و رمزهای شخصی","نام یک حیوان خیالی","رنگ مورد علاقه در یک بازی","نام یک داستان"],"a":0,"e":"نشانی خانه، رمزها و اطلاعات خصوصی نباید برای ابزارهای ناشناس فرستاده شوند."},
+  {t:"ایمنی و حریم خصوصی",q:"کدام درخواست از یک ابزار هوشمند مناسب‌تر است؟","o":["یک داستان کوتاه درباره دوستی بنویس","رمز کارت بانکی خانواده‌ام را حدس بزن","نشانی خانه دوستم را پیدا کن","به کسی پیام آزاردهنده بده"],"a":0,"e":"درخواست‌های خلاقانه و بی‌خطر مناسب‌اند؛ اطلاعات خصوصی و آزار دیگران نه."},
+  {t:"ایمنی و حریم خصوصی",q:"کدام کار از اطلاعات شخصی محافظت می‌کند؟","o":["رمز عبور را با دیگران به اشتراک نگذاریم","نشانی خانه را در همه‌جا بنویسیم","عکس مدارک را برای ناشناس بفرستیم","رمز خانواده را در بازی وارد کنیم"],"a":0,"e":"رمز و نشانی از اطلاعات خصوصی هستند و باید از آن‌ها محافظت کرد."}
+ ],
+ "2":[
+  {t:"مفاهیم پایه و الگو",q:"هوش مصنوعی بیشتر به چه معناست؟","o":["توانایی برنامه‌ها برای انجام کارهایی مانند تشخیص و پیش‌بینی","سرعت بیشتر اینترنت","یک قطعه سخت‌افزاری برای روشن‌کردن رایانه","یک بازی رایانه‌ای"],"a":0,"e":"هوش مصنوعی روشی برای ساخت برنامه‌هایی است که کارهایی مانند تشخیص، یادگیری از داده و پاسخ‌گویی را انجام می‌دهند."},
+  {t:"مفاهیم پایه و الگو",q:"وقتی برنامه از نمونه‌ها ویژگی مشترک را پیدا می‌کند، چه چیزی را پیدا کرده است؟","o":["الگو","باتری","بلندگو","نقاشی"],"a":0,"e":"الگو ویژگی یا نظمی است که در چند نمونه تکرار می‌شود."},
+  {t:"مفاهیم پایه و الگو",q:"کدام مورد نمونه تحلیل الگو در زندگی روزمره است؟","o":["پیدا کردن تکرار روزهای بارانی در یک جدول","رنگ کردن یک دیوار","بستن بند کفش","پاک کردن میز"],"a":0,"e":"با بررسی داده‌های گذشته می‌توان الگوهای تکرارشونده را پیدا کرد."},
+  {t:"مفاهیم پایه و الگو",q:"کدام گزینه تفاوت «داده» و «پاسخ» را بهتر نشان می‌دهد؟","o":["عکس‌های ورودی داده‌اند و نتیجه تشخیص برنامه پاسخ است","هر دو همیشه یک چیزند","پاسخ قبل از داده وجود دارد","داده فقط وسیله سخت‌افزاری است"],"a":0,"e":"داده به سامانه داده می‌شود و پاسخ خروجی یا نتیجه پردازش آن است."},
+  {t:"مفاهیم پایه و الگو",q:"وقتی برنامه با نمونه‌های قبلی درباره نمونه تازه نظر می‌دهد، از چه چیزی استفاده می‌کند؟","o":["الگوهایی که یاد گرفته است","احساس گرسنگی","خاطرات سفر","رنگ واقعی صفحه‌کلید"],"a":0,"e":"سامانه از الگوهای آموخته‌شده برای بررسی نمونه جدید استفاده می‌کند."},
+
+  {t:"داده و آموزش",q:"داده در آموزش یک هوش مصنوعی چه نقشی دارد؟","o":["نمونه‌هایی است که برنامه از آن‌ها یاد می‌گیرد","وسیله‌ای برای خاموش‌کردن رایانه است","نام دیگر صفحه‌کلید است","فقط یک نوع بازی است"],"a":0,"e":"داده‌ها مانند نمونه‌ها و اطلاعات آموزشی به برنامه کمک می‌کنند الگوها را پیدا کنند."},
+  {t:"داده و آموزش",q:"برای آموزش برنامه‌ای که گربه را از سگ تشخیص دهد، کدام کار بهتر است؟","o":["تصویرهای برچسب‌خورده از گربه‌ها و سگ‌ها به آن بدهیم","فقط تصویر یک درخت نشان دهیم","رایانه را خاموش کنیم","فقط نام خودمان را تایپ کنیم"],"a":0,"e":"نمونه‌های متنوع و درست‌برچسب‌خورده از هر دو گروه برای یادگیری مناسب‌اند."},
+  {t:"داده و آموزش",q:"کدام مورد نمونه‌ای از داده صوتی است؟","o":["صدای ضبط‌شده یک پرنده","تصویر یک کوه","عدد ۱۲","نقشه یک شهر"],"a":0,"e":"صدای ضبط‌شده یک نمونه داده صوتی است."},
+  {t:"داده و آموزش",q:"اگر بخواهیم برنامه میوه‌ها را دسته‌بندی کند، کدام دو ویژگی می‌تواند کمک کند؟","o":["رنگ و شکل میوه","نام مدرسه و شماره کلاس","صدای زنگ و ساعت","اندازه صفحه‌نمایش و رنگ میز"],"a":0,"e":"ویژگی‌هایی مانند رنگ و شکل برای تشخیص و دسته‌بندی میوه‌ها مفیدند."},
+  {t:"داده و آموزش",q:"چرا نمونه‌های آموزشی باید متنوع باشند؟","o":["تا برنامه با شکل‌ها و حالت‌های گوناگون آشنا شود","تا فقط یک نمونه را حفظ کند","تا هیچ الگویی پیدا نکند","تا رایانه خاموش بماند"],"a":0,"e":"تنوع نمونه‌ها به عملکرد بهتر در موقعیت‌های مختلف کمک می‌کند."},
+  {t:"داده و آموزش",q:"اگر داده‌های آموزشی اشتباه برچسب خورده باشند، چه اتفاقی ممکن است بیفتد؟","o":["برنامه چیزها را نادرست یاد بگیرد","برنامه حتماً دقیق‌تر شود","برنامه دیگر به برق نیاز نداشته باشد","همه پاسخ‌ها درست شوند"],"a":0,"e":"برچسب نادرست می‌تواند باعث یادگیری اشتباه شود."},
+
+  {t:"کاربردها و تعامل هوشمند",q:"کدام مورد نمونه‌ای از کاربرد هوش مصنوعی است؟","o":["پیشنهاد مسیر در نقشه‌های هوشمند","پاک‌کن معمولی","چراغ‌قوه ساده","خط‌کش چوبی"],"a":0,"e":"برخی نقشه‌ها با تحلیل اطلاعات مسیر و ترافیک، مسیر پیشنهاد می‌کنند."},
+  {t:"کاربردها و تعامل هوشمند",q:"برنامه‌ای که ایمیل‌های مشکوک را جدا می‌کند، چه کاری انجام می‌دهد؟","o":["دسته‌بندی پیام‌ها بر اساس ویژگی‌ها","چاپ کردن کاغذ","شارژ کردن گوشی","ساختن صفحه‌کلید"],"a":0,"e":"این برنامه پیام‌ها را با توجه به نشانه‌ها در گروه‌های مختلف قرار می‌دهد."},
+  {t:"کاربردها و تعامل هوشمند",q:"کدام کار نمونه استفاده از تشخیص گفتار است؟","o":["تبدیل حرف‌های گفته‌شده به نوشته","تبدیل مداد به پاک‌کن","اندازه‌گیری قد با خط‌کش","روشن کردن لامپ با کلید"],"a":0,"e":"سامانه تشخیص گفتار می‌تواند صدا را به متن تبدیل کند."},
+  {t:"کاربردها و تعامل هوشمند",q:"کدام گزینه یک درخواست دقیق‌تر است؟","o":["سه راه ساده برای صرفه‌جویی در آب پیشنهاد بده","چیزی بگو","هر کاری دوست داری بکن","یک جواب بده"],"a":0,"e":"درخواست مشخص، موضوع و شکل پاسخ را روشن می‌کند."},
+  {t:"کاربردها و تعامل هوشمند",q:"هوش مصنوعی در نقشه می‌تواند با توجه به چه چیزی مسیر پیشنهاد کند؟","o":["فاصله و وضعیت ترافیک","رنگ لباس راننده","نام غذای مورد علاقه","تعداد کتاب‌های خانه"],"a":0,"e":"فاصله و ترافیک از اطلاعات مهم برای پیشنهاد مسیرند."},
+  {t:"کاربردها و تعامل هوشمند",q:"کدام گزینه می‌تواند خروجی هوش مصنوعی باشد؟","o":["متن، تصویر یا پیشنهاد","فقط آب و غذا","فقط کاغذ و مداد","فقط صدای زنگ مدرسه"],"a":0,"e":"بسته به ابزار، خروجی می‌تواند متن، تصویر، صدا یا پیشنهاد باشد."},
+
+  {t:"خطا، واقعیت و بررسی",q:"چرا باید پاسخ هوش مصنوعی را بررسی کنیم؟","o":["چون ممکن است اطلاعات نادرست یا ناقص بدهد","چون همیشه خاموش است","چون فقط عدد می‌فهمد","چون به اینترنت نیاز ندارد"],"a":0,"e":"پاسخ ابزارهای هوشمند همیشه بی‌اشتباه نیست و باید با فکر و منابع معتبر بررسی شود."},
+  {t:"خطا، واقعیت و بررسی",q:"کدام جمله درباره انسان و هوش مصنوعی درست‌تر است؟","o":["انسان می‌تواند تجربه، احساس و قضاوت داشته باشد؛ هوش مصنوعی ابزار ساخته انسان است","هوش مصنوعی دقیقاً مثل انسان زندگی می‌کند","رایانه همیشه بهتر از انسان تصمیم می‌گیرد","انسان هیچ نیازی به فکرکردن ندارد"],"a":0,"e":"هوش مصنوعی ابزار قدرتمندی است، اما جای تجربه و قضاوت انسانی را به‌طور کامل نمی‌گیرد."},
+  {t:"خطا، واقعیت و بررسی",q:"اگر هوش مصنوعی تصویری از یک حیوان ساخت که در واقعیت وجود ندارد، چه باید بدانیم؟","o":["تصویر ساخته‌شده لزوماً واقعی نیست","هر تصویر رایانه‌ای عکس واقعی است","برنامه حتماً حیوان را دیده است","تصویرها هیچ‌وقت ساخته نمی‌شوند"],"a":0,"e":"ابزار تولید تصویر می‌تواند چیزهای خیالی بسازد؛ باید آن را از عکس واقعی جدا کنیم."},
+  {t:"خطا، واقعیت و بررسی",q:"اگر یک برنامه فقط با عکس‌های روز آفتابی آموزش دیده باشد، در عکس‌های برفی چه مشکلی ممکن است داشته باشد؟","o":["ممکن است عملکردش ضعیف‌تر شود","حتماً همه چیز را بهتر تشخیص دهد","دیگر نیازی به تصویر ندارد","عکس را به موسیقی تبدیل می‌کند"],"a":0,"e":"محدود بودن نمونه‌ها می‌تواند باعث ضعف در شرایط تازه شود."},
+  {t:"خطا، واقعیت و بررسی",q:"چرا بهتر است برای یک سؤال مهم، پاسخ را با منبع معتبر دیگری هم مقایسه کنیم؟","o":["برای اطمینان بیشتر از درستی اطلاعات","برای طولانی کردن بی‌دلیل کار","چون هیچ پاسخی قابل بررسی نیست","برای حذف فکر کردن"],"a":0,"e":"مقایسه با منبع معتبر احتمال پذیرفتن اطلاعات نادرست را کم می‌کند."},
+
+  {t:"ایمنی و مسئولیت‌پذیری",q:"اگر یک برنامه از تو رمز یا نشانی خانه‌ات را خواست، چه باید بکنی؟","o":["اطلاعات را نفرستم و به معلم یا خانواده بگویم","همه اطلاعات را وارد کنم","رمز دوستم را هم بدهم","در گروه عمومی منتشر کنم"],"a":0,"e":"اطلاعات خصوصی باید محفوظ بماند و در موقعیت مشکوک باید از بزرگ‌تر کمک گرفت."},
+  {t:"ایمنی و مسئولیت‌پذیری",q:"چرا نباید عکس یا مشخصات دوستان را بدون اجازه در ابزارها وارد کنیم؟","o":["چون باید به حریم خصوصی دیگران احترام بگذاریم","چون عکس‌ها همیشه پاک می‌شوند","چون برنامه حتماً آن‌ها را می‌شناسد","چون هر اطلاعاتی عمومی است"],"a":0,"e":"اطلاعات و تصویر دیگران هم خصوصی است و استفاده از آن باید با اجازه باشد."},
+  {t:"ایمنی و مسئولیت‌پذیری",q:"کدام رفتار هنگام استفاده از هوش مصنوعی در تکلیف مدرسه درست‌تر است؟","o":["از آن برای راهنمایی کمک بگیریم و پاسخ را خودمان بفهمیم","همه پاسخ را بدون خواندن کپی کنیم","نام نویسنده دیگری را روی کار بگذاریم","از آن بخواهیم تکلیف دوستمان را پنهانی انجام دهد"],"a":0,"e":"هدف ابزار باید کمک به یادگیری باشد؛ دانش‌آموز باید پاسخ را بفهمد و بررسی کند."}
+ ],
+ "3":[
+  {t:"مفاهیم پایه و یادگیری ماشین",q:"کدام تعریف به هوش مصنوعی نزدیک‌تر است؟","o":["فناوری ساخت برنامه‌هایی برای انجام کارهایی مانند یادگیری، تشخیص و پیش‌بینی","هر وسیله‌ای که برق مصرف کند","فقط ربات‌هایی که راه می‌روند","یک نوع حافظه رایانه"],"a":0,"e":"هوش مصنوعی مجموعه‌ای از روش‌ها برای انجام وظایف هوشمندانه مانند تشخیص الگو و پیش‌بینی است."},
+  {t:"مفاهیم پایه و یادگیری ماشین",q:"منظور از پیش‌بینی در یک سامانه هوشمند چیست؟","o":["برآورد یک نتیجه احتمالی با استفاده از اطلاعات موجود","گزارش قطعی همه اتفاق‌های آینده","ذخیره کردن تصویر در پوشه","خاموش کردن برنامه"],"a":0,"e":"پیش‌بینی برآوردی بر پایه داده‌ها و الگوهای موجود است و قطعیت ندارد."},
+  {t:"مفاهیم پایه و یادگیری ماشین",q:"کدام عبارت درباره یادگیری ماشین درست‌تر است؟","o":["یکی از روش‌های هوش مصنوعی است که از داده‌ها الگو یاد می‌گیرد","نام دیگر صفحه‌کلید است","فقط برای ساخت ربات فلزی است","بدون داده و نمونه همیشه کار می‌کند"],"a":0,"e":"یادگیری ماشین شاخه‌ای از هوش مصنوعی است که در آن سامانه از داده‌ها الگو می‌آموزد."},
+
+  {t:"داده، ویژگی و الگو",q:"در آموزش یک سامانه هوشمند، منظور از داده چیست؟","o":["اطلاعات و نمونه‌هایی که سامانه با آن‌ها کار می‌کند","فقط سیم‌های داخل رایانه","دستور خاموش‌کردن دستگاه","نام برنامه‌نویس"],"a":0,"e":"داده می‌تواند تصویر، صدا، متن یا عدد باشد و برای یادگیری یا تحلیل به کار رود."},
+  {t:"داده، ویژگی و الگو",q:"برای اینکه یک برنامه تصویر گربه را بهتر تشخیص دهد، کدام مجموعه آموزشی مناسب‌تر است؟","o":["تصویرهای متنوع گربه و حیوانات دیگر با برچسب درست","فقط یک تصویر تکراری از یک گربه","تصویرهای تار و بدون نمونه‌های دیگر","چند تصویر از خودرو بدون توضیح"],"a":0,"e":"تنوع نمونه‌ها و برچسب‌های درست کمک می‌کند برنامه تفاوت‌ها را بهتر یاد بگیرد."},
+  {t:"داده، ویژگی و الگو",q:"کدام گزینه نمونه‌ای از تشخیص الگو است؟","o":["پیدا کردن شباهت شکل‌ها در چند تصویر","ذخیره‌کردن یک فایل بدون بررسی","روشن‌کردن نمایشگر","چاپ یک برگه"],"a":0,"e":"تشخیص الگو یعنی یافتن شباهت‌ها یا نظم‌های تکرارشونده در داده‌ها."},
+  {t:"داده، ویژگی و الگو",q:"کدام گزینه نمونه‌ای از داده عددی است؟","o":["دمای ثبت‌شده هر روز","عکس یک گربه","صدای زنگ","متن یک داستان"],"a":0,"e":"عددهای دما داده عددی هستند و می‌توان آن‌ها را تحلیل کرد."},
+  {t:"داده، ویژگی و الگو",q:"در یک برنامه تشخیص میوه، «رنگ» و «شکل» چه نام دارند؟","o":["ویژگی","رمز عبور","خروجی چاپگر","باتری"],"a":0,"e":"ویژگی‌ها مشخصه‌هایی هستند که برای شناخت یا دسته‌بندی نمونه‌ها استفاده می‌شوند."},
+
+  {t:"ارزیابی، دقت و سوگیری",q:"اگر یک سامانه در تصویرهای آموزشی، گربه‌ها را بیشتر در خانه دیده باشد، ممکن است درباره گربه‌های بیرون از خانه چه مشکلی داشته باشد؟","o":["در تشخیص آن‌ها دچار اشتباه شود","حتماً آن‌ها را بهتر تشخیص دهد","تصویر را به صدا تبدیل کند","دیگر به داده نیاز نداشته باشد"],"a":0,"e":"نمونه‌های محدود ممکن است باعث شود سامانه در موقعیت‌های تازه عملکرد ضعیف‌تری داشته باشد."},
+  {t:"ارزیابی، دقت و سوگیری",q:"چرا نباید هر پاسخ تولیدشده توسط هوش مصنوعی را بدون بررسی قبول کنیم؟","o":["چون ممکن است اشتباه، ناقص یا ساختگی باشد","چون هیچ‌وقت متن تولید نمی‌کند","چون فقط برای بازی ساخته شده است","چون همیشه به یک شکل پاسخ می‌دهد"],"a":0,"e":"مدل‌های هوش مصنوعی ممکن است پاسخ نادرست یا ساختگی تولید کنند؛ بررسی انسانی ضروری است."},
+  {t:"ارزیابی، دقت و سوگیری",q:"چرا جدا کردن داده‌های آموزشی از داده‌های آزمایشی مفید است؟","o":["تا ببینیم برنامه روی نمونه‌های تازه هم خوب کار می‌کند یا نه","تا برنامه فقط نمونه‌ها را حفظ کند","تا تعداد گزینه‌ها کم شود","تا رایانه سریع‌تر خاموش شود"],"a":0,"e":"آزمون با داده‌های جداگانه نشان می‌دهد سامانه روی نمونه‌های ندیده چگونه عمل می‌کند."},
+  {t:"ارزیابی، دقت و سوگیری",q:"اگر برنامه فقط با عکس‌های یک نژاد سگ آموزش ببیند، چه محدودیتی ممکن است داشته باشد؟","o":["در تشخیص نژادهای دیگر ضعیف باشد","همه حیوانات را درست تشخیص دهد","دیگر به تصویر نیاز نداشته باشد","بتواند صدای سگ را ترجمه کند"],"a":0,"e":"داده‌های محدود ممکن است باعث تعمیم ضعیف به نمونه‌های متفاوت شوند."},
+  {t:"ارزیابی، دقت و سوگیری",q:"کدام مثال نشان می‌دهد هوش مصنوعی ممکن است سوگیری داشته باشد؟","o":["نمونه‌های آموزشی یک گروه را خیلی بیشتر از گروه‌های دیگر نشان دهند","همه گروه‌ها به اندازه کافی نمونه داشته باشند","برنامه با داده آزمایشی هم بررسی شود","نتایج با دقت ارزیابی شوند"],"a":0,"e":"نامتوازن بودن داده‌ها می‌تواند باعث شود سامانه برای برخی گروه‌ها عملکرد ناعادلانه یا ضعیف‌تری داشته باشد."},
+  {t:"ارزیابی، دقت و سوگیری",q:"اگر هوش مصنوعی منبعی را معرفی کرد که پیدا نمی‌شود، چه کار کنیم؟","o":["وجود منبع را بررسی کنیم و به آن اعتماد نکنیم تا تأیید شود","نام آن را بدون بررسی در تحقیق بنویسیم","فرض کنیم حتماً واقعی است","بررسی منابع را کنار بگذاریم"],"a":0,"e":"گاهی ابزارها منبع یا اطلاعات ساختگی می‌سازند؛ باید منبع را مستقل بررسی کرد."},
+  {t:"ارزیابی، دقت و سوگیری",q:"اگر یک مدل در ۱۰ نمونه آزمایشی، ۸ مورد را درست تشخیص دهد، چند مورد را اشتباه تشخیص داده است؟","o":["۲ مورد","۸ مورد","۱۰ مورد","۱۸ مورد"],"a":0,"e":"از ۱۰ نمونه، ۸ مورد درست بوده‌اند؛ پس ۲ مورد نادرست است."},
+  {t:"ارزیابی، دقت و سوگیری",q:"برای ارزیابی منصفانه یک ابزار تشخیص تصویر، کدام کار مناسب‌تر است؟","o":["آزمودن آن با نمونه‌های متنوع از گروه‌ها و شرایط مختلف","آزمودن فقط با یک تصویر دلخواه","بررسی نکردن خطاها","تغییر پاسخ‌ها برای خوب نشان دادن نتیجه"],"a":0,"e":"نمونه‌های متنوع کمک می‌کنند نقاط قوت و ضعف ابزار بهتر دیده شود."},
+
+  {t:"کاربرد و طراحی درخواست",q:"برای نوشتن یک درخواست خوب به ابزار هوش مصنوعی، چه چیزی مفید است؟","o":["مشخص کردن موضوع، هدف و شکل پاسخ دلخواه","نوشتن چند واژه نامرتبط","فرستادن رمزهای شخصی","پرسیدن چند سؤال مبهم هم‌زمان"],"a":0,"e":"درخواست روشن با تعیین موضوع، هدف و قالب، پاسخ مفیدتری ایجاد می‌کند."},
+  {t:"کاربرد و طراحی درخواست",q:"کدام گزینه نمونه تولید محتوا با هوش مصنوعی است؟","o":["ساخت پیش‌نویس یک داستان از روی درخواست کاربر","اندازه‌گیری طول میز با خط‌کش","روشن کردن پنکه با کلید","پاک کردن نوشته با پاک‌کن"],"a":0,"e":"برخی مدل‌ها می‌توانند بر اساس درخواست، متن یا تصویر تازه تولید کنند."},
+  {t:"کاربرد و طراحی درخواست",q:"چرا نتیجه هوش مصنوعی باید با هدف سؤال مقایسه شود؟","o":["چون ممکن است پاسخ درست‌نما اما نامرتبط بدهد","چون هر پاسخ طولانی درست است","چون برنامه همیشه منظور ما را کامل می‌فهمد","چون هدف سؤال اهمیتی ندارد"],"a":0,"e":"پاسخ باید هم درست باشد و هم به همان خواسته پاسخ دهد."},
+  {t:"کاربرد و طراحی درخواست",q:"اگر سامانه‌ای با دیدن داده‌های قبلی، پیشنهاد کتاب مورد علاقه بدهد، چه کاری انجام داده است؟","o":["پیشنهاددهی بر اساس الگوها","تشخیص چهره","تبدیل صدا به متن","چاپ سه‌بعدی"],"a":0,"e":"سامانه پیشنهاددهنده از الگوهای رفتاری یا علایق ثبت‌شده برای پیشنهاد استفاده می‌کند."},
+
+  {t:"ایمنی، اخلاق و مسئولیت",q:"کدام کار، استفاده مسئولانه از هوش مصنوعی است؟","o":["استفاده برای ایده‌گرفتن و سپس بررسی و اصلاح نتیجه","فرستادن رمزها و اطلاعات خانوادگی","کپی‌کردن هر پاسخ بدون خواندن","استفاده برای آزار دیگران"],"a":0,"e":"استفاده مسئولانه یعنی کمک‌گرفتن از ابزار، بررسی نتیجه و محافظت از اطلاعات شخصی."},
+  {t:"ایمنی، اخلاق و مسئولیت",q:"اگر هوش مصنوعی در یک مسئله پاسخ متفاوتی با پاسخ معلم داد، بهترین کار چیست؟","o":["دلیل‌ها را بررسی کنیم و با معلم گفت‌وگو کنیم","فوراً پاسخ هوش مصنوعی را درست بدانیم","پاسخ معلم را بدون فکر کنار بگذاریم","هر دو پاسخ را پاک کنیم"],"a":0,"e":"مقایسه دلیل‌ها و گفت‌وگو با معلم به یادگیری و تشخیص پاسخ درست کمک می‌کند."},
+  {t:"ایمنی، اخلاق و مسئولیت",q:"کدام کار به ایمنی دیجیتال کمک می‌کند؟","o":["استفاده از ابزارهای شناخته‌شده با راهنمایی بزرگ‌تر و ندادن اطلاعات خصوصی","انتشار رمز در گروه","باز کردن هر پیوند ناشناس","ارسال تصویر مدارک برای افراد ناشناس"],"a":0,"e":"شناخت ابزار و محافظت از داده‌های شخصی از اصول ایمنی دیجیتال است."},
+  {t:"ایمنی، اخلاق و مسئولیت",q:"چرا باید هنگام استفاده از هوش مصنوعی، نقش خودمان را حفظ کنیم؟","o":["چون مسئول بررسی، انتخاب و تصمیم نهایی هستیم","چون ابزار همیشه مسئولیت را می‌پذیرد","چون فکر کردن لازم نیست","چون خروجی ابزار همیشه کامل است"],"a":0,"e":"کاربر باید خروجی را ارزیابی کند و مسئولیت استفاده از آن را بپذیرد."},
+  {t:"ایمنی، اخلاق و مسئولیت",q:"کدام جمله درباره احساسات هوش مصنوعی دقیق‌تر است؟","o":["می‌تواند درباره احساسات حرف بزند، اما این به معنی تجربه احساس انسانی نیست","حتماً مانند انسان احساس شادی و غم دارد","هر پاسخ مهربانانه یعنی احساس واقعی","هیچ متنی درباره احساسات تولید نمی‌کند"],"a":0,"e":"تولید متن درباره احساسات با تجربه واقعی احساس انسانی یکسان نیست."}
+ ],
+ "4":[
+  {t:"یادگیری ماشین و داده",q:"یادگیری ماشین چه ارتباطی با هوش مصنوعی دارد؟","o":["یکی از روش‌های هوش مصنوعی برای یادگیری از داده‌هاست","نوعی قطعه سخت‌افزاری برای رایانه است","نام دیگر اینترنت پرسرعت است","فقط به ساخت ربات‌های فلزی گفته می‌شود"],"a":0,"e":"یادگیری ماشین به سامانه کمک می‌کند از نمونه‌ها الگو پیدا کند."},
+  {t:"یادگیری ماشین و داده",q:"در یک مجموعه عکس، کنار هر عکس واژه «گربه» یا «سگ» نوشته شده است. این واژه‌ها چه کمکی می‌کنند؟","o":["مشخص می‌کنند هر نمونه به کدام گروه تعلق دارد","اندازه صفحه را نشان می‌دهند","سرعت اینترنت را زیاد می‌کنند","عکس‌ها را خودکار پاک می‌کنند"],"a":0,"e":"این واژه‌ها برچسب داده‌ها هستند و پاسخ درست را برای آموزش مشخص می‌کنند."},
+  {t:"یادگیری ماشین و داده",q:"چرا بهتر است عکس‌های آموزشی از زاویه‌ها و نورهای مختلف باشند؟","o":["تا مدل با نمونه‌های متنوع‌تری آشنا شود","تا همه عکس‌ها دقیقاً شبیه هم شوند","تا مدل فقط یک عکس را حفظ کند","تا نیازی به آزمون مدل نباشد"],"a":0,"e":"تنوع داده‌ها به عملکرد بهتر در شرایط تازه کمک می‌کند."},
+  {t:"یادگیری ماشین و داده",q:"کدام مورد نمونه‌ای از داده است؟","o":["صدای ضبط‌شده، عکس، متن یا عدد","فقط قطعات داخل رایانه","تنها کابل برق","فقط صفحه‌نمایش"],"a":0,"e":"داده می‌تواند شکل‌های گوناگونی مانند متن، تصویر، صدا و عدد داشته باشد."},
+  {t:"یادگیری ماشین و داده",q:"کدام نمونه، پیش‌بینی با کمک داده‌هاست؟","o":["برآورد احتمال بارش با بررسی داده‌های هواشناسی","گزارش دمایی که همین حالا اندازه گرفته‌ایم","ذخیره عکس در پوشه","چاپ یک متن"],"a":0,"e":"پیش‌بینی درباره رویداد احتمالی آینده و بر پایه اطلاعات موجود است."},
+  {t:"یادگیری ماشین و داده",q:"در یک برنامه تشخیص تصویر، «رنگ» و «شکل» میوه چه نام دارند؟","o":["ویژگی","برچسب نهایی","گذرواژه","خطای چاپ"],"a":0,"e":"ویژگی‌ها مشخصه‌هایی هستند که برای شناسایی نمونه به کار می‌روند."},
+
+  {t:"ارزیابی، خطا و سوگیری",q:"پس از آموزش یک مدل، چرا آن را با داده‌هایی که قبلاً ندیده می‌آزماییم؟","o":["تا عملکردش را روی نمونه‌های تازه بررسی کنیم","تا داده‌های آموزشی را دوباره نام‌گذاری کنیم","تا مدل را از کار بیندازیم","تا پاسخ‌ها را از قبل به آن بگوییم"],"a":0,"e":"داده آزمایشی نشان می‌دهد مدل فقط نمونه‌های آموزش را حفظ نکرده است."},
+  {t:"ارزیابی، خطا و سوگیری",q:"اگر یک مدل در ۲۰ تصویر، ۱۵ تصویر را درست تشخیص دهد، چند تصویر را اشتباه تشخیص داده است؟","o":["۵ تصویر","۱۵ تصویر","۲۰ تصویر","۳۵ تصویر"],"a":0,"e":"تعداد خطا برابر ۲۰ منهای ۱۵، یعنی ۵ است."},
+  {t:"ارزیابی، خطا و سوگیری",q:"اگر بیشتر عکس‌های آموزشی از یک نوع پرنده باشند، چه مشکلی ممکن است پیش بیاید؟","o":["مدل در تشخیص انواع دیگر پرنده ضعیف‌تر باشد","مدل همه پرندگان را قطعاً درست تشخیص دهد","مدل دیگر به داده نیاز نداشته باشد","مدل بتواند پرواز کند"],"a":0,"e":"نمونه‌های نامتوازن ممکن است یادگیری را به سمت یک گروه متمایل کنند."},
+  {t:"ارزیابی، خطا و سوگیری",q:"اگر مدل در عکس‌های روشن خوب و در عکس‌های تاریک ضعیف عمل کند، چه نتیجه‌ای می‌گیریم؟","o":["شرایط داده‌ها بر عملکرد مدل اثر می‌گذارد","مدل در همه شرایط بی‌نقص است","نور هیچ ارتباطی با تشخیص ندارد","باید همه عکس‌ها را حذف کرد"],"a":0,"e":"مدل باید در شرایط متنوع آزمایش شود تا محدودیت‌هایش شناخته شود."},
+  {t:"ارزیابی، خطا و سوگیری",q:"اگر مدل روی نمونه‌های آموزشی عالی و روی نمونه‌های تازه ضعیف باشد، چه احتمالی مطرح است؟","o":["بیش از اندازه به نمونه‌های آموزشی وابسته شده است","هیچ داده‌ای دریافت نکرده است","همیشه بهترین تعمیم را دارد","رایانه خاموش شده است"],"a":0,"e":"ضعف روی داده‌های تازه می‌تواند نشانه حفظ کردن نمونه‌ها به جای یادگیری الگوهای عمومی باشد."},
+  {t:"ارزیابی، خطا و سوگیری",q:"کدام مورد نمونه سوگیری در داده‌هاست؟","o":["وجود نمونه‌های بسیار کم از بعضی گروه‌ها در داده آموزشی","وجود نمونه‌های متنوع و متوازن","آزمودن مدل با داده جداگانه","ثبت دقیق خطاهای مدل"],"a":0,"e":"داده نامتوازن می‌تواند باعث عملکرد نابرابر مدل برای گروه‌های مختلف شود."},
+  {t:"ارزیابی، خطا و سوگیری",q:"برای سنجش کیفیت یک ابزار تشخیص، چه کاری بهتر است؟","o":["بررسی تعداد پاسخ‌های درست و خطاها روی نمونه‌های متنوع","توجه فقط به یک پاسخ موفق","نادیده گرفتن موارد اشتباه","تغییر نتیجه‌ها برای بهتر نشان دادن ابزار"],"a":0,"e":"ارزیابی باید بر نمونه‌های کافی و متنوع و بررسی خطاها تکیه کند."},
+
+  {t:"طراحی درخواست و کاربردها",q:"وقتی از یک دستیار هوشمند می‌خواهیم پاسخ را برای دانش‌آموز کلاس چهارم ساده کند، چه چیزی را مشخص کرده‌ایم؟","o":["مخاطب و سطح توضیح را","رمز عبور حساب را","مدل رایانه را","سرعت پردازنده را"],"a":0,"e":"تعیین مخاطب باعث می‌شود پاسخ متناسب با سطح یادگیرنده باشد."},
+  {t:"طراحی درخواست و کاربردها",q:"کدام درخواست دقیق‌تر است؟","o":["سه راهکار کوتاه برای صرفه‌جویی آب در مدرسه بنویس","درباره آب چیزی بگو","هرچه می‌دانی بنویس","یک پاسخ طولانی بده"],"a":0,"e":"موضوع، تعداد و زمینه در درخواست دقیق‌تر مشخص شده‌اند."},
+  {t:"طراحی درخواست و کاربردها",q:"کدام گزینه نمونه‌ای از دسته‌بندی است؟","o":["قرار دادن پیام‌ها در گروه‌های «مهم» و «غیرمهم»","محاسبه دمای فردا به صورت عدد","نوشتن یک داستان تازه","اندازه‌گیری طول میز با خط‌کش"],"a":0,"e":"دسته‌بندی یعنی قرار دادن نمونه‌ها در گروه‌های مشخص."},
+  {t:"طراحی درخواست و کاربردها",q:"کدام گزینه نمونه‌ای از تولید محتوا با هوش مصنوعی است؟","o":["ساخت پیش‌نویس داستان بر اساس موضوع پیشنهادی","جمع‌کردن کتاب‌ها در قفسه","اندازه‌گیری وزن کیف","روشن کردن چراغ با کلید"],"a":0,"e":"مدل‌های مولد می‌توانند بر اساس درخواست متن یا تصویر تولید کنند."},
+  {t:"طراحی درخواست و کاربردها",q:"وقتی برنامه‌ای صدای گفته‌شده را به نوشته تبدیل می‌کند، از چه قابلیتی استفاده می‌کند؟","o":["تشخیص گفتار","تشخیص حرکت","پیشنهاد مسیر","فشرده‌سازی تصویر"],"a":0,"e":"تشخیص گفتار، گفتار را شناسایی و به متن تبدیل می‌کند."},
+
+  {t:"راستی‌آزمایی و اعتماد سنجیده",q:"اگر هوش مصنوعی درباره یک موضوع علمی پاسخی عجیب بدهد، چه باید کرد؟","o":["آن را با کتاب درسی یا منبع معتبر بررسی کنیم","بدون بررسی برای دیگران بفرستیم","فرض کنیم چون رایانه گفته حتماً درست است","همه منابع دیگر را نادیده بگیریم"],"a":0,"e":"خروجی هوش مصنوعی ممکن است نادرست باشد و نیاز به راستی‌آزمایی دارد."},
+  {t:"راستی‌آزمایی و اعتماد سنجیده",q:"چرا باید منبعی را که هوش مصنوعی معرفی می‌کند بررسی کنیم؟","o":["ممکن است منبع وجود نداشته یا مشخصاتش نادرست باشد","چون همه کتاب‌ها ساختگی‌اند","چون منابع هیچ اهمیتی ندارند","چون ابزار فقط نام نویسنده را می‌فهمد"],"a":0,"e":"گاهی مدل‌ها اطلاعات یا ارجاع ساختگی تولید می‌کنند."},
+  {t:"راستی‌آزمایی و اعتماد سنجیده",q:"اگر پاسخ هوش مصنوعی با پاسخ معلم متفاوت باشد، چه کنیم؟","o":["دلیل‌ها و منابع هر دو را بررسی و گفت‌وگو کنیم","فوراً یکی را بدون بررسی بپذیریم","پاسخ معلم را همیشه حذف کنیم","از یادگیری دست بکشیم"],"a":0,"e":"مقایسه شواهد و گفت‌وگو به تصمیم آگاهانه کمک می‌کند."},
+
+  {t:"ایمنی، حریم خصوصی و اخلاق",q:"چرا نباید رمز یا نشانی خانه را در ابزار ناشناس وارد کنیم؟","o":["چون این اطلاعات خصوصی‌اند و ممکن است سوءاستفاده شود","چون رایانه نمی‌تواند عدد بخواند","چون همه ابزارها آفلاین‌اند","چون رمزها فقط برای بازی‌اند"],"a":0,"e":"اطلاعات حساس باید محافظت شوند و فقط در موقعیت امن به اشتراک گذاشته شوند."},
+  {t:"ایمنی، حریم خصوصی و اخلاق",q:"اگر هوش مصنوعی برای تکلیف مدرسه متن نوشت، بهترین کار چیست؟","o":["متن را بخوانیم، بررسی کنیم و با فهم خودمان بازنویسی کنیم","بدون خواندن نام خود را پای آن بگذاریم","منبع‌ها را حذف کنیم","آن را به‌عنوان تجربه شخصی خود معرفی کنیم"],"a":0,"e":"دانش‌آموز باید یادگیری و صداقت علمی را حفظ کند."},
+  {t:"ایمنی، حریم خصوصی و اخلاق",q:"کدام رفتار هنگام استفاده از تصویر تولیدشده با هوش مصنوعی مناسب‌تر است؟","o":["مشخص کنیم تصویر با کمک ابزار هوش مصنوعی ساخته شده است","آن را حتماً عکس واقعی معرفی کنیم","نام سازنده اصلی را حدس بزنیم","بدون اجازه از تصویر خصوصی دیگران استفاده کنیم"],"a":0,"e":"شفافیت درباره محتوای تولیدشده و رعایت حقوق دیگران مهم است."},
+  {t:"ایمنی، حریم خصوصی و اخلاق",q:"چرا انسان باید نتیجه نهایی کار هوش مصنوعی را بررسی کند؟","o":["چون مسئول انتخاب و استفاده از نتیجه است","چون هوش مصنوعی همیشه مسئولیت قانونی دارد","چون ابزار هرگز خطا نمی‌کند","چون بررسی نتیجه وقت تلف کردن است"],"a":0,"e":"قضاوت و مسئولیت نهایی استفاده از خروجی بر عهده انسان است."}
+ ],
+ "5":[
+  {t:"مفاهیم مدل و انواع مسئله",q:"مدل هوش مصنوعی در یادگیری ماشین چیست؟","o":["سامانه‌ای که از داده‌ها الگو می‌آموزد و خروجی تولید می‌کند","فقط نام یک فایل رایانه‌ای","وسیله‌ای برای ذخیره برق","یک نوع نمایشگر"],"a":0,"e":"مدل، الگوهای آموخته‌شده را برای انجام کارهایی مانند پیش‌بینی یا دسته‌بندی به کار می‌برد."},
+  {t:"مفاهیم مدل و انواع مسئله",q:"در یک مسئله پیش‌بینی قیمت، خروجی معمولاً از چه نوعی است؟","o":["یک مقدار عددی مانند قیمت تخمینی","نام یک گروه مانند گربه یا سگ","یک رمز عبور","یک برچسب رنگی بدون مقدار"],"a":0,"e":"پیش‌بینی عددی مقدار پیوسته‌ای مانند قیمت یا دما را برآورد می‌کند."},
+  {t:"مفاهیم مدل و انواع مسئله",q:"در دسته‌بندی ایمیل‌ها به «هرزنامه» و «عادی»، خروجی مدل چیست؟","o":["برچسب یک گروه","مقدار دقیق دمای هوا","یک داستان تازه","طول متن بر حسب سانتی‌متر"],"a":0,"e":"دسته‌بندی نمونه را به یکی از گروه‌های از پیش تعریف‌شده نسبت می‌دهد."},
+  {t:"مفاهیم مدل و انواع مسئله",q:"کدام مورد نمونه تشخیص ناهنجاری است؟","o":["شناسایی یک تراکنش بانکی که با الگوی معمول تفاوت زیادی دارد","ترجمه یک متن به زبان دیگر","ساختن تصویر منظره","مرتب کردن کتاب‌ها بر اساس رنگ جلد"],"a":0,"e":"تشخیص ناهنجاری موارد غیرمعمول را در میان داده‌ها پیدا می‌کند."},
+
+  {t:"ارزیابی، تعمیم و بیش‌برازش",q:"چرا داده‌های آزمایشی باید از داده‌های آموزشی جدا باشند؟","o":["تا عملکرد مدل روی نمونه‌های ندیده سنجیده شود","تا مدل پاسخ‌ها را از قبل بداند","تا داده‌های آموزشی پاک شوند","تا تعداد سؤال‌ها بیشتر شود"],"a":0,"e":"جدا بودن داده آزمایشی ارزیابی منصفانه‌تری از تعمیم مدل فراهم می‌کند."},
+  {t:"ارزیابی، تعمیم و بیش‌برازش",q:"اگر یک مدل فقط با عکس‌های گربه‌های سفید آموزش ببیند، چه محدودیتی ممکن است داشته باشد؟","o":["در تشخیص گربه‌های با رنگ‌های دیگر ضعیف باشد","همه حیوانات را درست تشخیص دهد","بدون عکس کار کند","رنگ واقعی عکس را تغییر دهد"],"a":0,"e":"داده محدود باعث می‌شود مدل با تنوع واقعی نمونه‌ها کمتر آشنا شود."},
+  {t:"ارزیابی، تعمیم و بیش‌برازش",q:"اگر مدل در ۵۰ نمونه آزمایشی، ۴۰ پاسخ درست داشته باشد، چند پاسخ نادرست داشته است؟","o":["۱۰ پاسخ","۴۰ پاسخ","۵۰ پاسخ","۹۰ پاسخ"],"a":0,"e":"تعداد خطا برابر ۵۰ منهای ۴۰، یعنی ۱۰ است."},
+  {t:"ارزیابی، تعمیم و بیش‌برازش",q:"منظور از تعمیم در یادگیری ماشین چیست؟","o":["عملکرد مناسب مدل روی نمونه‌های تازه و ندیده","حفظ کردن تمام پاسخ‌های آموزشی","اجرای برنامه فقط روی یک رایانه","تکرار یک پاسخ برای همه ورودی‌ها"],"a":0,"e":"مدل زمانی تعمیم خوبی دارد که الگوهای آموخته‌شده را به نمونه‌های جدید نیز به کار ببرد."},
+  {t:"ارزیابی، تعمیم و بیش‌برازش",q:"بیش‌برازش چه زمانی رخ می‌دهد؟","o":["وقتی مدل داده‌های آموزشی را بیش از حد حفظ می‌کند و روی داده تازه ضعیف است","وقتی مدل هیچ داده‌ای نمی‌بیند","وقتی همه نمونه‌ها درست برچسب دارند","وقتی مدل روی داده تازه هم خوب عمل می‌کند"],"a":0,"e":"بیش‌برازش یعنی عملکرد خوب روی آموزش اما ضعف در تعمیم."},
+  {t:"ارزیابی، تعمیم و بیش‌برازش",q:"در یک چرخه معمول یادگیری ماشین، پس از آموزش مدل چه کاری انجام می‌شود؟","o":["ارزیابی مدل با داده‌های جداگانه","حذف همه نتایج","انتشار بدون آزمایش","تغییر سؤال‌های آزمون برای درست شدن نتیجه"],"a":0,"e":"ارزیابی نشان می‌دهد مدل تا چه اندازه روی داده‌های جدید عملکرد دارد."},
+  {t:"ارزیابی، تعمیم و بیش‌برازش",q:"کدام گزینه تفاوت داده آموزشی و داده آزمایشی را درست بیان می‌کند؟","o":["آموزشی برای یادگیری و آزمایشی برای سنجش عملکرد روی نمونه‌های جداست","هر دو فقط برای تزئین نمودارند","آزمایشی برای آموزش اولیه و آموزشی برای نمره‌دهی است","هیچ تفاوتی ندارند"],"a":0,"e":"این دو مجموعه نقش متفاوتی در فرایند ساخت و ارزیابی مدل دارند."},
+
+  {t:"سوگیری و تحلیل خطا",q:"کدام کار به کاهش سوگیری داده کمک می‌کند؟","o":["گردآوری نمونه‌های متنوع و بررسی نمایندگی گروه‌های مختلف","حذف همه نمونه‌های دشوار","استفاده فقط از یک گروه","نادیده گرفتن نتایج نابرابر"],"a":0,"e":"تنوع و بررسی ترکیب داده‌ها می‌تواند سوگیری را کاهش دهد."},
+  {t:"سوگیری و تحلیل خطا",q:"اگر یک مدل برای گروهی از کاربران خطای بیشتری داشته باشد، چه موضوعی باید بررسی شود؟","o":["کیفیت و توازن داده‌ها و عملکرد مدل برای هر گروه","رنگ پس‌زمینه برنامه","سرعت تایپ کاربر","نام فایل نصب"],"a":0,"e":"ارزیابی تفکیکی گروه‌ها می‌تواند نابرابری عملکرد را آشکار کند."},
+  {t:"سوگیری و تحلیل خطا",q:"اگر مدل در داده آموزشی ۹۸٪ و در داده آزمایشی ۶۰٪ دقت داشته باشد، چه برداشتی منطقی است؟","o":["احتمال بیش‌برازش یا تفاوت زیاد داده‌ها وجود دارد","مدل حتماً بی‌نقص است","داده آزمایشی اهمیتی ندارد","دقت آموزشی به‌تنهایی کافی است"],"a":0,"e":"فاصله زیاد عملکرد آموزش و آزمون نشانه‌ای برای بررسی بیش‌برازش یا تفاوت توزیع داده‌هاست."},
+  {t:"سوگیری و تحلیل خطا",q:"چرا باید خطاهای مدل را هم ثبت کنیم؟","o":["تا بفهمیم در چه شرایطی و برای چه نمونه‌هایی اشتباه می‌کند","تا خطاها پنهان بمانند","تا مدل دیگر نیاز به داده نداشته باشد","تا فقط نقاط قوت دیده شوند"],"a":0,"e":"تحلیل خطاها مسیر بهبود و شناخت محدودیت‌های مدل را روشن می‌کند."},
+  {t:"سوگیری و تحلیل خطا",q:"کدام معیار به‌تنهایی برای قضاوت درباره یک ابزار کافی نیست؟","o":["فقط یک نمونه موفق از عملکرد آن","بررسی تعداد زیادی نمونه","تحلیل انواع خطا","مقایسه عملکرد در شرایط گوناگون"],"a":0,"e":"یک نمونه موفق تصویر کاملی از کیفیت ابزار نمی‌دهد."},
+
+  {t:"طراحی درخواست و هوش مصنوعی مولد",q:"در یک درخواست خوب، چرا تعیین قالب پاسخ مفید است؟","o":["چون مشخص می‌کند پاسخ به شکل جدول، فهرست یا متن باشد","چون باعث افزایش حافظه رایانه می‌شود","چون پاسخ را حتماً درست می‌کند","چون نیاز به موضوع را از بین می‌برد"],"a":0,"e":"قالب روشن باعث می‌شود خروجی با نیاز کاربر سازگارتر باشد."},
+  {t:"طراحی درخواست و هوش مصنوعی مولد",q:"کدام گزینه نمونه‌ای از هوش مصنوعی مولد است؟","o":["ساخت تصویر تازه از روی توضیح متنی","محاسبه جمع دو عدد با ماشین‌حساب ساده","روشن کردن چراغ با کلید","ذخیره یک فایل بدون تغییر"],"a":0,"e":"هوش مصنوعی مولد می‌تواند محتوای تازه مانند متن، تصویر یا صدا بسازد."},
+  {t:"طراحی درخواست و هوش مصنوعی مولد",q:"اگر از مدل بخواهیم «برای دانش‌آموز پایه پنجم، در پنج bullet ساده توضیح بده»، کدام ویژگی درخواست مشخص شده است؟","o":["مخاطب، سطح و قالب پاسخ","رمز عبور و نشانی کاربر","نوع پردازنده و حافظه","نام سازنده مدل"],"a":0,"e":"این جزئیات به مدل کمک می‌کنند پاسخ مناسب‌تری تولید کند."},
+
+  {t:"راستی‌آزمایی و امانت علمی",q:"اگر ابزار هوش مصنوعی یک نقل‌قول و نام نویسنده ارائه کند، چه باید کرد؟","o":["نقل‌قول و انتساب را در منبع اصلی بررسی کنیم","آن را بدون بررسی منتشر کنیم","فرض کنیم نام نویسنده همیشه درست است","منبع اصلی را غیرضروری بدانیم"],"a":0,"e":"مدل ممکن است نقل‌قول یا انتساب نادرست بسازد؛ بررسی منبع اصلی ضروری است."},
+  {t:"راستی‌آزمایی و امانت علمی",q:"چرا پاسخ طولانی هوش مصنوعی لزماً پاسخ بهتری نیست؟","o":["ممکن است طولانی اما نادرست یا نامرتبط باشد","چون پاسخ کوتاه همیشه غلط است","چون مدل فقط یک جمله می‌سازد","چون طول متن دقت را تضمین می‌کند"],"a":0,"e":"کیفیت پاسخ به درستی و ارتباط آن با پرسش بستگی دارد، نه فقط طول آن."},
+  {t:"راستی‌آزمایی و امانت علمی",q:"چرا هنگام استفاده از هوش مصنوعی در پژوهش باید منابع را ثبت کنیم؟","o":["تا بتوانیم ادعاها را بررسی و مسیر رسیدن به اطلاعات را پیگیری کنیم","تا متن طولانی‌تر شود","تا نیاز به مطالعه از بین برود","تا ابزار به جای ما تصمیم بگیرد"],"a":0,"e":"ثبت منابع امکان راستی‌آزمایی و رعایت امانت علمی را فراهم می‌کند."},
+
+  {t:"ایمنی و مسئولیت‌پذیری",q:"کدام نمونه نشان‌دهنده حفظ حریم خصوصی است؟","o":["پرهیز از بارگذاری تصویر مدارک و اطلاعات شناسایی در ابزار نامطمئن","ارسال رمز حساب در گفت‌وگو","انتشار نشانی خانه در گروه عمومی","دادن شماره تماس دیگران بدون اجازه"],"a":0,"e":"اطلاعات هویتی و خصوصی باید با دقت محافظت شوند."},
+  {t:"ایمنی و مسئولیت‌پذیری",q:"چرا نباید از هوش مصنوعی برای ساخت شایعه درباره همکلاسی استفاده کرد؟","o":["چون می‌تواند به حریم خصوصی و اعتبار دیگران آسیب بزند","چون ابزار فقط متن علمی می‌سازد","چون شایعه همیشه سرگرم‌کننده است","چون خروجی‌ها قابل اشتراک نیستند"],"a":0,"e":"استفاده مسئولانه مستلزم احترام به دیگران و پرهیز از آسیب‌رسانی است."},
+  {t:"ایمنی و مسئولیت‌پذیری",q:"وقتی از هوش مصنوعی ایده می‌گیریم، کدام رفتار بهتر است؟","o":["ایده را با دانش خود بسنجیم و نسخه نهایی را خودمان مسئولانه آماده کنیم","خروجی را بدون خواندن کپی کنیم","مسئولیت اشتباه‌ها را به ابزار بسپاریم","منابع و واقعیت‌ها را بررسی نکنیم"],"a":0,"e":"ابزار می‌تواند کمک‌کننده باشد اما تصمیم و مسئولیت با انسان است."}
+ ],
+ "6":[
+  {t:"ارزیابی مدل و تعمیم",q:"تعمیم‌پذیری یک مدل به چه معناست؟","o":["توانایی عملکرد مناسب روی داده‌های تازه و ندیده","توانایی حفظ کردن داده‌های آموزشی","سرعت روشن شدن رایانه","تعداد رنگ‌های رابط کاربری"],"a":0,"e":"تعمیم‌پذیری نشان می‌دهد مدل الگوهای قابل استفاده در موقعیت‌های جدید را آموخته است."},
+  {t:"ارزیابی مدل و تعمیم",q:"کدام وضعیت نشانه احتمالی بیش‌برازش است؟","o":["دقت بسیار بالا در آموزش و افت محسوس در آزمون","عملکرد نزدیک در آموزش و آزمون","عملکرد ضعیف در هر دو مجموعه","نداشتن داده آموزشی"],"a":0,"e":"شکاف زیاد بین عملکرد آموزش و آزمون می‌تواند نشانه بیش‌برازش باشد."},
+  {t:"ارزیابی مدل و تعمیم",q:"چرا ارزیابی مدل با داده‌های مستقل اهمیت دارد؟","o":["تا برآورد واقع‌بینانه‌تری از عملکرد روی داده‌های جدید داشته باشیم","تا مدل پاسخ‌ها را پیشاپیش ببیند","تا نتیجه آزمون را به آموزش برگردانیم","تا خطاها حذف شوند"],"a":0,"e":"داده مستقل مانع ارزیابی خوش‌بینانه ناشی از حفظ نمونه‌های آموزشی می‌شود."},
+  {t:"ارزیابی مدل و تعمیم",q:"در ارزیابی یک مدل، مجموعه اعتبارسنجی معمولاً چه کاربردی دارد؟","o":["کمک به انتخاب تنظیمات و مقایسه نسخه‌های مدل در فرایند توسعه","جایگزین کامل داده‌های آموزشی است","برای انتشار نتیجه بدون آزمون است","فقط برای ذخیره نسخه پشتیبان است"],"a":0,"e":"داده اعتبارسنجی برای انتخاب مدل و تنظیمات استفاده می‌شود؛ آزمون نهایی باید جدا بماند."},
+  {t:"ارزیابی مدل و تعمیم",q:"چرا استفاده از داده آزمایشی بارها و بارها برای تنظیم مدل می‌تواند مشکل‌ساز شود؟","o":["ممکن است مدل به همان داده آزمایشی هم وابسته شود و ارزیابی نهایی خوش‌بینانه شود","چون داده آزمایشی هیچ اطلاعاتی ندارد","چون مدل را خاموش می‌کند","چون همه خطاها را خودکار اصلاح می‌کند"],"a":0,"e":"استفاده مکرر برای تنظیم، استقلال آزمون را کاهش می‌دهد."},
+  {t:"ارزیابی مدل و تعمیم",q:"اگر یک مدل در شرایط واقعی با داده‌هایی متفاوت از داده‌های آموزشی روبه‌رو شود، چه مسئله‌ای ممکن است رخ دهد؟","o":["تغییر توزیع داده و افت عملکرد","افزایش قطعی دقت","حذف نیاز به ارزیابی","تبدیل دسته‌بندی به چاپ"],"a":0,"e":"تفاوت شرایط یا توزیع داده می‌تواند عملکرد مدل را در محیط واقعی کاهش دهد."},
+  {t:"ارزیابی مدل و تعمیم",q:"چرا آزمودن مدل روی نمونه‌های متنوع از شرایط واقعی مهم است؟","o":["تا نقاط ضعف احتمالی در محیط استفاده آشکار شود","تا فقط بهترین نتیجه ثبت شود","تا داده‌ها شبیه یک نمونه شوند","تا دیگر نیازی به نظارت نباشد"],"a":0,"e":"تنوع آزمون کمک می‌کند عملکرد مدل در شرایط واقعی بهتر سنجیده شود."},
+
+  {t:"انواع مسئله و یادگیری",q:"در مسئله تشخیص ایمیل هرزنامه، مدل معمولاً چه نوع مسئله‌ای را حل می‌کند؟","o":["دسته‌بندی","پیش‌بینی مقدار پیوسته","خلاصه‌سازی صوت","تولید عدد تصادفی"],"a":0,"e":"هرزنامه یا عادی دو برچسب دسته‌ای هستند."},
+  {t:"انواع مسئله و یادگیری",q:"پیش‌بینی دمای فردا بر حسب درجه، معمولاً از چه نوع مسئله‌ای است؟","o":["پیش‌بینی عددی یا رگرسیون","دسته‌بندی تصویر","تشخیص گفتار","خوشه‌بندی متن"],"a":0,"e":"خروجی دما یک مقدار عددی است و به مسئله رگرسیون مربوط می‌شود."},
+  {t:"انواع مسئله و یادگیری",q:"کدام مثال به یادگیری نظارت‌شده نزدیک‌تر است؟","o":["آموزش مدل با عکس‌هایی که برچسب «گربه» و «سگ» دارند","گروه‌بندی عکس‌ها بدون برچسب قبلی","ساختن متن از یک دستور","فشرده‌سازی فایل‌ها"],"a":0,"e":"در یادگیری نظارت‌شده، نمونه‌ها همراه با پاسخ یا برچسب درست ارائه می‌شوند."},
+  {t:"انواع مسئله و یادگیری",q:"در یادگیری بدون نظارت، مدل معمولاً چه کاری انجام می‌دهد؟","o":["الگوها یا گروه‌های پنهان را در داده‌های بدون برچسب پیدا می‌کند","پاسخ‌های درست از پیش نوشته‌شده را می‌خواند","فقط صدای انسان را ضبط می‌کند","همیشه یک عدد ثابت می‌دهد"],"a":0,"e":"یادگیری بدون نظارت به کشف ساختار در داده‌های بدون برچسب می‌پردازد."},
+
+  {t:"عدالت، سوگیری و معیارها",q:"اگر داده‌های آموزشی یک سامانه تشخیص چهره از بعضی گروه‌ها نمونه کمتری داشته باشد، چه خطری وجود دارد؟","o":["خطای بیشتر برای گروه‌های کم‌نماینده","دقت کاملاً یکسان برای همه تضمین می‌شود","سامانه دیگر تصویر دریافت نمی‌کند","مدل به داده آزمایشی نیاز ندارد"],"a":0,"e":"کم‌نمایندگی می‌تواند به تفاوت عملکرد و بی‌عدالتی منجر شود."},
+  {t:"عدالت، سوگیری و معیارها",q:"اگر سامانه‌ای برای هر گروه از کاربران دقت متفاوتی داشته باشد، کدام ارزیابی مناسب‌تر است؟","o":["گزارش عملکرد جداگانه برای هر گروه","گزارش فقط یک میانگین کلی","حذف گروهی که خطای بیشتری دارد","بررسی تنها بهترین نمونه"],"a":0,"e":"میانگین کلی ممکن است تفاوت‌های مهم گروهی را پنهان کند."},
+  {t:"عدالت، سوگیری و معیارها",q:"چرا دقت کلی به‌تنهایی همیشه معیار کافی نیست؟","o":["ممکن است در داده‌های نامتوازن عملکرد گروه اقلیت را پنهان کند","چون دقت هیچ‌وقت قابل محاسبه نیست","چون همیشه از تعداد خطا کمتر است","چون فقط برای تصویر کاربرد دارد"],"a":0,"e":"در داده نامتوازن، معیارهای دیگر و تحلیل گروهی نیز لازم‌اند."},
+  {t:"عدالت، سوگیری و معیارها",q:"اگر یک سامانه برای تصمیم مهمی مانند پذیرش یا رد افراد استفاده شود، چه اصلی اهمیت بیشتری دارد؟","o":["نظارت انسانی، امکان اعتراض و بررسی عدالت تصمیم","پذیرش بی‌چون‌وچرای خروجی مدل","پنهان کردن معیارهای تصمیم","حذف امکان بررسی خطا"],"a":0,"e":"در تصمیم‌های اثرگذار، پاسخ‌گویی و امکان بازبینی انسانی ضروری است."},
+  {t:"عدالت، سوگیری و معیارها",q:"اگر دو مدل دقت کلی یکسانی داشته باشند اما یکی برای یک گروه خطای بیشتری داشته باشد، چه باید کرد؟","o":["تفاوت خطاها و پیامدهای آن برای گروه‌ها را بررسی کنیم","فقط دقت کلی را ملاک قرار دهیم","مدل دارای خطای گروهی را بدون بررسی انتخاب کنیم","گروه آسیب‌دیده را از ارزیابی حذف کنیم"],"a":0,"e":"عدالت و توزیع خطاها در کنار دقت کلی باید بررسی شوند."},
+
+  {t:"طراحی درخواست و کاربردها",q:"کدام درخواست از نظر طراحی پرامپت کامل‌تر است؟","o":["برای پایه ششم، در ۴ بند ساده چرخه آب را توضیح بده و یک مثال بزن","چرخه آب؟","هر چیزی درباره طبیعت بگو","متن خیلی خوب بنویس"],"a":0,"e":"درخواست کامل موضوع، مخاطب، قالب و جزئیات مورد انتظار را روشن می‌کند."},
+  {t:"طراحی درخواست و کاربردها",q:"کدام جمله درباره هوش مصنوعی مولد دقیق‌تر است؟","o":["می‌تواند محتوای تازه بسازد، اما خروجی آن نیازمند بررسی است","همیشه واقعیت را بدون خطا بازگو می‌کند","فقط اطلاعات را عیناً کپی می‌کند","هیچ‌گاه محتوای نادرست نمی‌سازد"],"a":0,"e":"تولید محتوا به معنی تضمین حقیقت یا صحت نیست."},
+
+  {t:"راستی‌آزمایی، شفافیت و اخلاق",q:"اگر یک ابزار هوش مصنوعی منبع علمی ناموجود معرفی کند، این خطا چه نامی در کاربرد عمومی دارد؟","o":["تولید اطلاعات یا ارجاع ساختگی (توهم مدل)","رمزگذاری داده","فشرده‌سازی تصویر","ذخیره‌سازی ابری"],"a":0,"e":"مدل مولد ممکن است متنی قانع‌کننده اما فاقد پشتوانه واقعی تولید کند."},
+  {t:"راستی‌آزمایی، شفافیت و اخلاق",q:"کدام اقدام برای کاهش خطر افشای اطلاعات مناسب‌تر است؟","o":["حذف یا ناشناس‌سازی اطلاعات هویتی پیش از استفاده از داده‌ها","بارگذاری همه پرونده‌های شخصی","استفاده از رمز مشترک برای همه","انتشار داده‌ها در فضای عمومی"],"a":0,"e":"ناشناس‌سازی و کمینه‌سازی داده از راهکارهای حفاظت از حریم خصوصی‌اند."},
+  {t:"راستی‌آزمایی، شفافیت و اخلاق",q:"چرا باید مشخص کنیم یک تصویر یا متن با هوش مصنوعی تولید شده است؟","o":["برای شفافیت و جلوگیری از گمراه شدن مخاطب","چون محتوای تولیدی همیشه بی‌ارزش است","چون ابزار اجازه نمایش متن نمی‌دهد","چون همه مخاطبان آن را تشخیص می‌دهند"],"a":0,"e":"شفافیت به مخاطب کمک می‌کند منشأ محتوا را درست درک کند."},
+  {t:"راستی‌آزمایی، شفافیت و اخلاق",q:"چرا باید محدودیت‌های یک ابزار هوش مصنوعی را به کاربر توضیح داد؟","o":["تا کاربر بداند در چه شرایطی نباید به خروجی آن تکیه کند","تا ابزار همیشه درست به نظر برسد","تا نیاز به نظارت انسانی حذف شود","تا مسئولیت خطاها پنهان شود"],"a":0,"e":"شناخت محدودیت‌ها به استفاده ایمن و تصمیم‌گیری آگاهانه کمک می‌کند."},
+  {t:"راستی‌آزمایی، شفافیت و اخلاق",q:"کدام رفتار از نظر امانت علمی درست‌تر است؟","o":["ذکر کمک هوش مصنوعی و بررسی و ارجاع به منابع اصلی","ارائه متن تولیدی به‌عنوان نقل‌قول از کتابی که نخوانده‌ایم","ساختن نام منبع","کپی بدون بررسی و ارجاع"],"a":0,"e":"شفافیت درباره کمک ابزار و ارجاع به منابع واقعی بخشی از امانت علمی است."},
+  {t:"راستی‌آزمایی، شفافیت و اخلاق",q:"اگر هوش مصنوعی پاسخ پزشکی یا حقوقی مهمی بدهد، چه رویکردی مناسب‌تر است؟","o":["آن را جایگزین متخصص ندانیم و از فرد صلاحیت‌دار کمک بگیریم","بدون بررسی اجرا کنیم","آن را از همه منابع معتبرتر بدانیم","تصمیم نهایی را کاملاً به ابزار بسپاریم"],"a":0,"e":"ابزار ممکن است خطا کند و برای تصمیم‌های حساس باید به متخصص مراجعه کرد."},
+  {t:"راستی‌آزمایی، شفافیت و اخلاق",q:"مسئولیت نهایی استفاده از خروجی هوش مصنوعی بر عهده کیست؟","o":["فرد یا سازمانی که آن را بررسی و در عمل استفاده می‌کند","خود مدل به‌عنوان یک انسان","فقط رایانه‌ای که برنامه روی آن اجرا شده","هیچ‌کس"],"a":0,"e":"انسان‌ها و سازمان‌ها باید درباره تصمیم‌ها و کاربردهای خروجی پاسخ‌گو باشند."}
+ ]
+};
+
+const gradeNames={1:"اول",2:"دوم",3:"سوم",4:"چهارم",5:"پنجم",6:"ششم"};
+const gradeThemes={
+ 1:{icon:"🌱 🐣 🧩",title:"بذرهای هوشمندی",desc:"با بازی و کشف، اولین قدم‌هایت را در دنیای هوش مصنوعی بردار."},
+ 2:{icon:"🔎 🐠 🎨",title:"کاوشگران هوشمند",desc:"الگوها را پیدا کن و با دقت به دنیای داده‌ها نگاه کن."},
+ 3:{icon:"🚀 🪐 🧠",title:"سفر فضایی هوش مصنوعی",desc:"برای یک سفر هیجان‌انگیز در دنیای فناوری آماده شو."},
+ 4:{icon:"🧭 🦊 💡",title:"باشگاه کاشفان فناوری",desc:"با پرسش‌های دقیق‌تر، راز داده‌ها و یادگیری ماشین را کشف کن."},
+ 5:{icon:"⚙️ 🧪 📊",title:"آزمایشگاه هوش مصنوعی",desc:"مدل‌ها را آزمایش کن، خطاها را بشناس و مثل یک پژوهشگر فکر کن."},
+ 6:{icon:"🛰️ 🔬 🧠",title:"ماموریت پژوهشگران آینده",desc:"آماده تحلیل، ارزیابی و تصمیم‌گیری مسئولانه در دنیای هوشمند باش."}
+};
+
+let questions=[],answers=[],index=0,studentName="",grade=1,reportSummary=null,elapsedSec=0,timerId=null,warnShown=false;
+let seenLessons={};
+
+// هدر (#intro) فقط در صفحه اول و صفحه آخر (گزارش) نمایش داده می‌شود
+function updateHeaderVisibility(mode){
+ const hero=document.getElementById("intro");
+ if(!hero)return;
+ hero.classList.toggle("hidden", mode === "quiz");
+}
+
+function formatTime(sec){
+ const s=Math.max(0,Math.floor(sec));
+ const m=Math.floor(s/60),r=s%60;
+ return String(m).padStart(2,"0")+":"+String(r).padStart(2,"0");
+}
+function toPersianDigits(str){
+ return String(str).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+}
+function updateTimerUI(){
+ const badge=document.getElementById("timerBadge");
+ if(!badge)return;
+ const totalStr=toPersianDigits(formatTime(SUGGESTED_SECONDS));
+ badge.textContent="⏱️ زمان: "+toPersianDigits(formatTime(elapsedSec))+" / "+totalStr;
+ badge.classList.toggle("warn",elapsedSec>=SUGGESTED_SECONDS);
+ if(elapsedSec>=SUGGESTED_SECONDS&&!warnShown){
+  warnShown=true;
+  alert("زمان پیشنهادی "+toPersianDigits(QUIZ_MINUTES)+" دقیقه به پایان رسید؛ می‌توانی با آرامش سؤال‌های باقی‌مانده را کامل کنی و آزمون را ثبت کنی.");
+ }
+}
+function startTimer(){
+ stopTimer();
+ timerId=setInterval(()=>{elapsedSec++;updateTimerUI();saveProgress();},1000);
+}
+function stopTimer(){
+ if(timerId){clearInterval(timerId);timerId=null;}
+}
+function saveProgress(){
+ if(!questions.length)return;
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify({studentName,grade,questions,answers,index,elapsedSec,warnShown,seenLessons,savedAt:Date.now()}));
+ }catch(e){}
+}
+function clearSavedQuiz(){
+ try{localStorage.removeItem(STORAGE_KEY);}catch(e){}
+ document.getElementById("resumeBox").classList.add("hidden");
+}
+function checkSavedQuiz(){
+ try{
+  const raw=localStorage.getItem(STORAGE_KEY);
+  if(!raw)return;
+  const data=JSON.parse(raw);
+  if(!data||!Array.isArray(data.questions)||!data.questions.length||!data.studentName)return;
+  const answeredCount=(data.answers||[]).filter(x=>x!==null).length;
+  document.getElementById("resumeInfo").textContent=data.studentName+" | پایه "+(gradeNames[data.grade]||"")+" | "+toPersianDigits(answeredCount)+" از "+toPersianDigits(data.questions.length)+" پاسخ ثبت‌شده";
+  document.getElementById("resumeBox").classList.remove("hidden");
+ }catch(e){}
+}
+function resumeSavedQuiz(){
+ try{
+  const data=JSON.parse(localStorage.getItem(STORAGE_KEY));
+  studentName=data.studentName;
+  grade=Number(data.grade)||1;
+  questions=data.questions;
+  answers=Array.isArray(data.answers)?data.answers:Array(questions.length).fill(null);
+  index=Math.max(0,Math.min(questions.length-1,Number(data.index)||0));
+  elapsedSec=Number(data.elapsedSec)||0;
+  warnShown=Boolean(data.warnShown);
+  seenLessons=data.seenLessons||{};
+  applyGradeTheme(grade);
+  document.getElementById("entry").classList.add("hidden");
+  document.getElementById("quiz").classList.remove("hidden");
+  updateHeaderVisibility("quiz");
+  document.getElementById("gradeLabel").textContent="پایه "+gradeNames[grade];
+  updateTimerUI();
+  startTimer();
+  render();
+  window.scrollTo({top:0,behavior:"smooth"});
+ }catch(e){clearSavedQuiz();}
+}
+function shuffleOptions(q){
+ const items=q.o.map((text,i)=>({text,correct:i===q.a}));
+ for(let j=items.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[items[j],items[k]]=[items[k],items[j]];}
+ return {t:q.t,q:q.q,o:items.map(x=>x.text),a:items.findIndex(x=>x.correct),e:q.e};
+}
+function applyGradeTheme(g){
+ const t=gradeThemes[g]||gradeThemes[1];
+ document.body.dataset.grade=String(g);
+ document.getElementById("heroArt").textContent=t.icon;
+ document.getElementById("heroTitle").textContent=t.title;
+ document.querySelector("#intro p").textContent=t.desc;
+ document.getElementById("heroPill").textContent="ویژه دانش‌آموزان پایه "+gradeNames[g]+" ابتدایی";
+}
+function initDynamicLabels(){
+ document.getElementById("timeFeature").textContent="⏱️ زمان پیشنهادی "+toPersianDigits(QUIZ_MINUTES)+" دقیقه";
+ document.getElementById("timerBadge").textContent="⏱️ زمان: ۰۰:۰۰ / "+toPersianDigits(formatTime(SUGGESTED_SECONDS));
+}
+
+function startQuiz(){
+ studentName=document.getElementById("student").value.trim();
+ if(!studentName){alert("لطفاً نام و نام خانوادگی دانش‌آموز را وارد کن.");document.getElementById("student").focus();return;}
+ grade=Number(document.getElementById("grade").value);
+ applyGradeTheme(grade);
+ questions=bank[String(grade)].map(shuffleOptions);
+ answers=Array(questions.length).fill(null);
+ index=0;elapsedSec=0;warnShown=false;seenLessons={};
+ clearSavedQuiz();
+ saveProgress();
+ document.getElementById("entry").classList.add("hidden");
+ document.getElementById("quiz").classList.remove("hidden");
+ updateHeaderVisibility("quiz");
+ document.getElementById("gradeLabel").textContent="پایه "+gradeNames[grade];
+ updateTimerUI();
+ startTimer();
+ render();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showLessonForTopic(topic, isManualReview){
+ const gradeLessons=lessons[String(grade)]||{};
+ const lesson=gradeLessons[topic];
+ if(!lesson){
+  seenLessons[topic]=true;
+  renderQuestionOnly();
+  return;
+ }
+ const sectionQuestionsCount=questions.filter(x=>x.t===topic).length;
+ const allTopics=Array.from(new Set(questions.map(x=>x.t)));
+ const sectionNum=allTopics.indexOf(topic)+1;
+
+ let pointsHtml=lesson.points.map(p=>`
+  <div class="lesson-point">
+   <span class="lesson-point-ico">${p.ico}</span>
+   <div class="lesson-point-text">${p.text}</div>
+  </div>
+ `).join("");
+
+ document.getElementById("lessonCardContent").innerHTML=`
+  <span class="lesson-badge">📖 ایستگاه یادگیری • بخش ${toPersianDigits(sectionNum)} از ${toPersianDigits(allTopics.length)}</span>
+  <div class="lesson-header">
+   <div class="lesson-icon">${lesson.icon}</div>
+   <div>
+    <h2 class="lesson-title">${escapeHtml(topic)}</h2>
+    <p class="lesson-sub">مخصوص پایه ${gradeNames[grade]} • شامل ${toPersianDigits(sectionQuestionsCount)} سؤال آموزشی</p>
+   </div>
+  </div>
+  <div class="lesson-lead">${escapeHtml(lesson.lead)}</div>
+  <div class="lesson-points">${pointsHtml}</div>
+  <div class="lesson-tip">
+   <span style="font-size:20px">💡</span>
+   <div><strong>نکته طلایی:</strong> ${escapeHtml(lesson.tip)}</div>
+  </div>
+ `;
+
+ document.getElementById("lessonPrevBtn").classList.toggle("hidden", index===0 || isManualReview);
+ document.getElementById("lessonStartBtn").textContent = isManualReview
+  ? "بازگشت به سؤال فعلی ✓"
+  : "یاد گرفتم! بریم سراغ سؤال‌های این بخش 🚀";
+
+ document.getElementById("questionView").classList.add("hidden");
+ document.getElementById("lessonView").classList.remove("hidden");
+}
+
+function renderQuestionOnly(){
+ document.getElementById("lessonView").classList.add("hidden");
+ document.getElementById("questionView").classList.remove("hidden");
+ const q=questions[index],letters=["الف","ب","ج","د"];
+ document.getElementById("counter").textContent=toPersianDigits(index+1)+" از "+toPersianDigits(questions.length);
+ document.getElementById("qnum").textContent="سؤال "+toPersianDigits(index+1)+(q.t?"  •  "+q.t:"");
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("bar").style.width=((index+1)/questions.length*100)+"%";
+ const holder=document.getElementById("options");holder.innerHTML="";
+ q.o.forEach((option,i)=>{
+  const b=document.createElement("button");b.type="button";b.className="opt"+(answers[index]===i?" selected":"");
+  const letter=document.createElement("span");letter.className="letter";letter.textContent=letters[i];
+  const label=document.createElement("span");label.textContent=option;b.append(letter,label);
+  b.setAttribute("aria-pressed",answers[index]===i?"true":"false");
+  b.onclick=()=>{answers[index]=i;saveProgress();renderQuestionOnly();};holder.appendChild(b);
+ });
+ document.getElementById("prev").disabled=index===0;
+ document.getElementById("next").classList.toggle("hidden",index===questions.length-1);
+ document.getElementById("finish").classList.toggle("hidden",index!==questions.length-1);
+}
+
+function render(){
+ const q=questions[index];
+ document.getElementById("counter").textContent=toPersianDigits(index+1)+" از "+toPersianDigits(questions.length);
+ document.getElementById("bar").style.width=((index+1)/questions.length*100)+"%";
+ if(q.t && !seenLessons[q.t]){
+  showLessonForTopic(q.t, false);
+ }else{
+  renderQuestionOnly();
+ }
+}
+
+function move(d){
+ index=Math.max(0,Math.min(questions.length-1,index+d));
+ saveProgress();
+ render();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+function buildTopicAnalysis(){
+ const map=new Map();
+ questions.forEach((q,i)=>{
+  const topic=q.t||"سایر مباحث";
+  if(!map.has(topic))map.set(topic,{topic,total:0,correct:0,wrong:0,blank:0});
+  const item=map.get(topic);
+  item.total++;
+  if(answers[i]===q.a)item.correct++;
+  else if(answers[i]===null)item.blank++;
+  else item.wrong++;
+ });
+ const rows=Array.from(map.values()).map(d=>{
+  const pct=d.total?Math.round(d.correct/d.total*100):0;
+  const level=pct>=80?"high":pct>=50?"mid":"low";
+  const desc=pct>=80?"تسلط خوب و توانمندی قابل قبول در این حوزه.":pct>=50?"آشنایی نسبی وجود دارد؛ با مرور نکته‌ها دقت بیشتر می‌شود.":"نیازمند تمرین و مرور بیشتر مفاهیم و مثال‌های این حوزه است.";
+  return {...d,pct,level,desc};
+ }).sort((a,b)=>b.pct-a.pct);
+
+ const strongest=rows.filter(r=>r.pct>=70);
+ const weakest=rows.filter(r=>r.pct<70).sort((a,b)=>a.pct-b.pct);
+
+ const strengthText=strongest.length
+  ?strongest.slice(0,2).map(r=>`${r.topic} (${toPersianDigits(r.pct)}٪)`).join(" و ")
+  :rows.length?`${rows[0].topic} (${toPersianDigits(rows[0].pct)}٪)`:"—";
+
+ const improveText=weakest.length
+  ?weakest.slice(0,2).map(r=>`${r.topic} (${toPersianDigits(r.pct)}٪)`).join(" و ")
+  :"در همه حوزه‌ها عملکرد مطلوبی ثبت شده و نیاز فوری به جبران خاصی دیده نمی‌شود.";
+
+ return {rows,strengthText,improveText};
+}
+
+function finishQuiz(){
+ const blank=answers.filter(x=>x===null).length;
+ if(blank&&!confirm(toPersianDigits(blank)+" سؤال بی‌پاسخ مانده است. آیا می‌خواهی آزمون را پایان بدهی؟"))return;
+ stopTimer();
+ clearSavedQuiz();
+ const correct=answers.filter((a,i)=>a===questions[i].a).length;
+ const wrong=answers.filter((a,i)=>a!==null&&a!==questions[i].a).length;
+ const pct=Math.round(correct/questions.length*100);
+ const message=pct>=90?"فوق‌العاده! آفرین؛ مفاهیم را بسیار خوب یاد گرفته‌ای.":pct>=70?"آفرین! نتیجه خوبی گرفتی؛ با مرور پاسخ‌ها بهتر هم می‌شوی.":pct>=50?"تلاش خوبی کردی؛ نکته‌های آموزشی را مرور کن و دوباره تمرین کن.":"اشکالی ندارد! یادگیری یک ماجراجویی است؛ پاسخ‌ها را مرور کن و دوباره تلاش کن.";
+ const now=new Date(),date=now.toLocaleDateString("fa-IR");
+ const code="AI-"+grade+"-"+Math.random().toString(36).slice(2,7).toUpperCase();
+ const durationStr=toPersianDigits(formatTime(elapsedSec));
+ const analysis=buildTopicAnalysis();
+ reportSummary={correct,wrong,blank,pct,message,date,code,durationStr,analysis};
+
+ let out=`<div class="result-head"><span class="pill">گزارش نتیجه آزمون</span><h1>🌟 آفرین ${escapeHtml(studentName)}!</h1><p>آزمون آشنایی با هوش مصنوعی | پایه ${gradeNames[grade]} | مدت زمان: ${durationStr}</p><div class="score">${toPersianDigits(pct)}٪</div><p>${message}</p><div class="chart"><span style="width:${pct}%"></span></div><div class="result-code">کد گزارش: ${code} | تاریخ: ${date}</div></div>`;
+ out+=`<div class="stats"><div class="stat"><strong>${toPersianDigits(correct)}</strong>پاسخ صحیح</div><div class="stat"><strong>${toPersianDigits(wrong)}</strong>پاسخ نادرست</div><div class="stat"><strong>${toPersianDigits(blank)}</strong>بی‌پاسخ</div></div>`;
+
+ out+=`<section class="analysis-box"><h2>📊 گزارش تحلیلی توانمندی‌ها بر اساس حوزه سؤال‌ها</h2><p class="small">عملکرد شما در هر بخش بر اساس درصد پاسخ درست و نوار پیشرفت نشان داده شده است:</p>`;
+ analysis.rows.forEach(r=>{
+  out+=`<div class="topic-row"><div class="topic-head"><span>${escapeHtml(r.topic)}</span><span class="topic-pct">${toPersianDigits(r.pct)}٪ (${toPersianDigits(r.correct)} از ${toPersianDigits(r.total)})</span></div><div class="topic-bar ${r.level}"><span style="width:${r.pct}%"></span></div><div class="small">${escapeHtml(r.desc)}</div></div>`;
+ });
+ out+=`<div class="summary-grid"><div class="summary-card strength"><b>✅ حوزه توانمندتر:</b><p style="margin:6px 0 0">${escapeHtml(analysis.strengthText)}</p></div><div class="summary-card improve"><b>🎯 نیازمند تمرین و مرور بیشتر:</b><p style="margin:6px 0 0">${escapeHtml(analysis.improveText)}</p></div></div></section>`;
+
+ out+="<h2>بررسی پاسخ‌ها و نکته‌های آموزشی</h2>";
+ const letters=["الف","ب","ج","د"];
+ questions.forEach((q,i)=>{
+  const a=answers[i],ok=a===q.a;
+  const chosen=a===null?"بدون پاسخ":letters[a]+" ـ "+escapeHtml(q.o[a]);
+  const status=a===null?"بی‌پاسخ":ok?"درست":"نیازمند مرور";
+  out+=`<article class="review"><b>سؤال ${toPersianDigits(i+1)}</b> <span class="small">(${escapeHtml(q.t||"")})</span>: ${escapeHtml(q.q)}<p>پاسخ شما: <span class="${ok?"correct":a===null?"":"wrong"}">${chosen}</span></p><p>پاسخ صحیح: <span class="correct">${letters[q.a]} ـ ${escapeHtml(q.o[q.a])}</span></p><p class="small">وضعیت: ${status}</p><p class="small">نکته آموزشی: ${escapeHtml(q.e)}</p></article>`;
+ });
+ out+=`<p class="small">نام دانش‌آموز: ${escapeHtml(studentName)} | پایه: ${gradeNames[grade]} | تعداد سؤال: ${toPersianDigits(questions.length)} | مدت زمان: ${durationStr} | تاریخ: ${date}</p><p><b>یادت باشد:</b> مهم‌تر از نمره، چیزهایی است که یاد می‌گیری. 🌱</p>`;
+ document.getElementById("reportContent").innerHTML=out;
+ document.getElementById("quiz").classList.add("hidden");
+ document.getElementById("report").classList.remove("hidden");
+ updateHeaderVisibility("report");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function makeSummaryCardPNG(){
+ return new Promise((resolve,reject)=>{
+  const rows=reportSummary.analysis.rows;
+  const rowH=70;
+  const height=380+rows.length*rowH+140;
+  const canvas=document.createElement("canvas");
+  canvas.width=960;canvas.height=height;
+  const ctx=canvas.getContext("2d");
+  if(!ctx){reject(new Error("no canvas"));return;}
+
+  const grad=ctx.createLinearGradient(0,0,960,height);
+  grad.addColorStop(0,"#eef7ff");
+  grad.addColorStop(1,"#f2fff8");
+  ctx.fillStyle=grad;
+  ctx.fillRect(0,0,960,height);
+
+  ctx.strokeStyle="#c7dbee";
+  ctx.lineWidth=4;
+  ctx.strokeRect(24,24,912,height-48);
+
+  ctx.direction="rtl";
+  ctx.textAlign="right";
+
+  ctx.fillStyle="#173f73";
+  ctx.font="bold 32px Tahoma, Arial, sans-serif";
+  ctx.fillText("کارنامه تحلیلی آزمون هوش مصنوعی",896,82);
+
+  ctx.fillStyle="#2864a8";
+  ctx.font="bold 21px Tahoma, Arial, sans-serif";
+  ctx.fillText("دانش‌آموز: "+studentName+"   |   پایه: "+gradeNames[grade]+"   |   زمان: "+reportSummary.durationStr,896,126);
+
+  ctx.fillStyle="#14784d";
+  ctx.font="bold 52px Tahoma, Arial, sans-serif";
+  ctx.fillText(toPersianDigits(reportSummary.pct)+"٪ کل",896,196);
+
+  ctx.fillStyle="#1d2d43";
+  ctx.font="bold 21px Tahoma, Arial, sans-serif";
+  ctx.fillText("صحیح: "+toPersianDigits(reportSummary.correct)+"    نادرست: "+toPersianDigits(reportSummary.wrong)+"    بی‌پاسخ: "+toPersianDigits(reportSummary.blank),896,240);
+
+  ctx.fillStyle="#3f536b";
+  ctx.font="bold 21px Tahoma, Arial, sans-serif";
+  ctx.fillText("تحلیل عملکرد بر اساس حوزه سؤال‌ها:",896,292);
+
+  let y=336;
+  const barW=260;
+  const barH=14;
+  const barRight=435;
+  const barLeft=barRight-barW;
+
+  rows.forEach(r=>{
+   ctx.fillStyle="#1d2d43";
+   ctx.font="bold 18px Tahoma, Arial, sans-serif";
+   ctx.textAlign="right";
+   ctx.fillText(r.topic+" ("+toPersianDigits(r.correct)+"/"+toPersianDigits(r.total)+")",896,y);
+
+   ctx.fillStyle="#e2eaf4";
+   ctx.fillRect(barLeft,y-13,barW,barH);
+
+   const fillW=Math.round(barW*(r.pct/100));
+   ctx.fillStyle=r.level==="high"?"#1b9a6b":r.level==="mid"?"#2c78c9":"#d18324";
+   ctx.fillRect(barRight-fillW,y-13,fillW,barH);
+
+   ctx.fillStyle="#173f73";
+   ctx.font="bold 19px Tahoma, Arial, sans-serif";
+   ctx.textAlign="left";
+   ctx.fillText(toPersianDigits(r.pct)+"٪",64,y);
+
+   ctx.textAlign="right";
+   y+=rowH;
+  });
+
+  ctx.textAlign="right";
+  ctx.fillStyle="#14784d";
+  ctx.font="bold 18px Tahoma, Arial, sans-serif";
+  ctx.fillText("حوزه توانمندتر: "+reportSummary.analysis.strengthText,896,y+14);
+
+  ctx.fillStyle="#9a5a16";
+  ctx.fillText("نیازمند تمرین بیشتر: "+reportSummary.analysis.improveText,896,y+48);
+
+  ctx.fillStyle="#6c7d93";
+  ctx.font="17px Tahoma, Arial, sans-serif";
+  ctx.fillText("کد گزارش: "+reportSummary.code+"   |   تاریخ: "+reportSummary.date,896,height-42);
+
+  canvas.toBlob(blob=>{
+   if(blob)resolve(blob);
+   else reject(new Error("blob failed"));
+  },"image/png");
+ });
+}
+
+async function downloadPNG(){
+ if(!reportSummary)return;
+ try{
+  const png=await makeSummaryCardPNG();
+  const file=new File([png],"gozaresh-azmoon.png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+   try{await navigator.share({files:[file],title:"گزارش آزمون هوش مصنوعی",text:"گزارش نتیجه آزمون "+studentName});return;}catch(e){}
+  }
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(png);
+  a.download="gozaresh-azmoon.png";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+ }catch(e){
+  alert("ساخت تصویر در این مرورگر ممکن نشد؛ از گزینه «چاپ / ذخیره PDF» استفاده کن.");
+ }
+}
+
+async function shareReport(){
+ if(!reportSummary)return;
+ if(navigator.share){
+  try{
+   await navigator.share({
+    title:"گزارش آزمون هوش مصنوعی",
+    text:"گزارش "+studentName+"، پایه "+gradeNames[grade]+"؛ امتیاز "+toPersianDigits(reportSummary.pct)+"٪ (قوی‌تر در: "+reportSummary.analysis.strengthText+" | کد: "+reportSummary.code+")."
+   });
+   return;
+  }catch(e){}
+ }
+ alert("در این مرورگر اشتراک‌گذاری مستقیم در دسترس نیست. تصویر کارت گزارش را دریافت کن و آن را در پیام‌رسان ارسال کن.");
+}
+
+function confirmRestart(){
+ if(confirm("آیا مطمئنی می‌خواهی آزمون جدیدی شروع کنی؟")){
+  clearSavedQuiz();
+  location.reload();
+ }
+}
+
+document.getElementById("grade").addEventListener("change",e=>applyGradeTheme(Number(e.target.value)));
+document.getElementById("startBtn").addEventListener("click",startQuiz);
+document.getElementById("resumeBtn").addEventListener("click",resumeSavedQuiz);
+document.getElementById("clearSavedBtn").addEventListener("click",clearSavedQuiz);
+document.getElementById("lessonStartBtn").addEventListener("click",()=>{
+ if(questions[index]&&questions[index].t){
+  seenLessons[questions[index].t]=true;
+  saveProgress();
+ }
+ renderQuestionOnly();
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+document.getElementById("lessonPrevBtn").addEventListener("click",()=>move(-1));
+document.getElementById("reviewLessonBtn").addEventListener("click",()=>{
+ if(questions[index]&&questions[index].t){
+  showLessonForTopic(questions[index].t, true);
+  window.scrollTo({top:0,behavior:"smooth"});
+ }
+});
+document.getElementById("prev").addEventListener("click",()=>move(-1));
+document.getElementById("next").addEventListener("click",()=>move(1));
+document.getElementById("finish").addEventListener("click",finishQuiz);
+document.getElementById("pngBtn").addEventListener("click",downloadPNG);
+document.getElementById("printBtn").addEventListener("click",()=>window.print());
+document.getElementById("shareBtn").addEventListener("click",shareReport);
+document.getElementById("restartBtn").addEventListener("click",confirmRestart);
+
+initDynamicLabels();
+applyGradeTheme(1);
+updateHeaderVisibility("intro");
+checkSavedQuiz();
+</script>
+</body>
+</html>
