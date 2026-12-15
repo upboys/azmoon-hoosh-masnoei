@@ -96,6 +96,7 @@ input:focus,select:focus,button:focus-visible{outline:3px solid #8fc2ff;outline-
 .result-code{font-size:12px;color:#60738a;direction:ltr;text-align:right}
 .chart{height:12px;background:#edf1f6;border-radius:20px;overflow:hidden;margin:10px 0}
 .chart>span{display:block;height:100%;background:linear-gradient(90deg,#2c83c9,#27a879)}
+.status-banner{background:#eef7ff;border:1px solid #b9d7f5;color:#143b68;border-radius:14px;padding:11px 14px;margin-top:12px;font-size:13px;font-weight:bold}
 .footer{text-align:center;color:#75849a;font-size:12px;padding:12px}
 @media(max-width:620px){.grid,.summary-grid{grid-template-columns:1fr}.feature-row{grid-template-columns:1fr}.panel{border-radius:19px}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:9px 4px}.stat strong{font-size:21px}.actions{display:grid;grid-template-columns:1fr 1fr}.actions .btn{width:100%}.meta{font-size:12px}}
 @media(max-width:360px){.stats{grid-template-columns:1fr 1fr}.actions{grid-template-columns:1fr}.opt{padding:10px}.letter{flex-basis:30px;height:30px}}
@@ -105,7 +106,7 @@ input:focus,select:focus,button:focus-visible{outline:3px solid #8fc2ff;outline-
  body{background:#fff!important;color:#111;font-size:10.5pt;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .wrap{width:100%;padding:0;margin:0}
  .panel{box-shadow:none;border:0;padding:0;margin:0}
- #intro,#quiz,.no-print,.footer{display:none!important}
+ #intro,#quiz,.no-print,.footer,.status-banner{display:none!important}
  #report{display:block!important}
  .result-head{background:#edf8ff!important;padding:14px;border-radius:14px;break-inside:avoid;page-break-inside:avoid}
  .score{font-size:32pt!important}
@@ -203,13 +204,14 @@ body[data-grade] .chart>span{background:linear-gradient(90deg,var(--accent2),var
 </section>
 <section class="panel hidden" id="report">
  <div id="reportContent"></div>
+ <div class="status-banner hidden" id="shareStatus" role="status" aria-live="polite"></div>
  <div class="actions no-print">
   <button class="btn green" id="pngBtn" type="button">📷 دریافت تصویر کارت گزارش</button>
   <button class="btn primary" id="printBtn" type="button">🖨️ چاپ / ذخیره PDF</button>
   <button class="btn secondary" id="shareBtn" type="button">↗ ارسال نتیجه در بله (@ali_amiri_ir)</button>
   <button class="btn secondary" id="restartBtn" type="button">آزمون دوباره</button>
  </div>
- <p class="note no-print">تصویر PNG یک کارت خلاصه و تحلیل موضوعی برای ارسال سریع در پیام‌رسان می‌سازد. برای ذخیره گزارش کامل همراه با همه سؤال‌ها، از «چاپ / ذخیره PDF» استفاده کن.</p>
+ <p class="note no-print">با زدن «ارسال نتیجه در بله»، تصویر نتیجه و متن گزارش برای استاد امیری آماده می‌شود و در صورت بازگشت از مرورگر یا پیام‌رسان، به همین صفحه نتیجه بازمی‌گردید.</p>
 </section>
 <div class="footer">این آزمون بدون اینترنت اجرا می‌شود. نام و پاسخ‌ها فقط در همین دستگاه پردازش می‌شوند و به سروری ارسال نمی‌شوند.</div>
 </div>
@@ -218,6 +220,7 @@ body[data-grade] .chart>span{background:linear-gradient(90deg,var(--accent2),var
 // تنظیم مدت زمان پیشنهادی آزمون (بر حسب دقیقه)
 const QUIZ_MINUTES = 40;
 const BALE_USERNAME = "ali_amiri_ir";
+const TEACHER_NAME = "استاد امیری";
 // ============================================================
 
 const SUGGESTED_SECONDS = QUIZ_MINUTES * 60;
@@ -565,7 +568,7 @@ const bank = {
   {t:"خطرات و ایمنی در فضای دیجیتال",q:"اگر در یک برنامه پیام یا تصویر نامناسب دیدی، چه کار می‌کنی؟","o":["سریع به پدر، مادر یا معلم می‌گویی","روی لینک‌های ناشناس می‌زنی","اطلاعات خودت را می‌فرستی","در گروه عمومی می‌فرستی"],a:0,e:"گفتن سریع به بزرگ‌ترها بهترین راه حفظ ایمنی است."},
 
   {t:"آینده هوش مصنوعی",q:"در آینده، چه چیزی همیشه مهم و ارزشمند می‌ماند؟","o":["فکر کردن، مهربانی و خلاقیت ما انسان‌ها","فقط داشتن گوشی گران","خوابیدن زیاد","کپی کردن کار دیگران"],a:0,e:"خلاقیت، مهربانی و تفکر انسان‌ها همیشه ارزشمند است."},
-  {t:"آینده هوش مصنوعی",q:"در آینده هوش مصنوعی چه کمکی می‌تواند به زندگی بکند؟","o":["کمک در مراقبت از سلامت، آموزش و کارهای سخت","جایگزین دوست و خانواده شدن","حذف کردن درس خواندن","از بین بردن طبیعت"],a:0,e:"در آینده می‌تواند دستیار مفیدی در سلامت، آموزش و کارها باشد."},
+  {t:"آینده هوش مصنوعی",q:"در آینده هوش مصنوعی چه کمکی می‌تواند به زندگی بکند؟","o":["کمک در مراقبت از سلامت، آموزش و کارهای سخت","جایگزین شدن کامل انسان‌ها","حذف کردن درس خواندن","از بین بردن طبیعت"],a:0,e:"در آینده می‌تواند دستیار مفیدی در سلامت، آموزش و کارها باشد."},
   {t:"آینده هوش مصنوعی",q:"ما از همین امروز چطور می‌توانیم برای آینده آماده شویم؟","o":["خوب درس بخوانیم، کنجکاو باشیم و درست استفاده کنیم","هیچ‌وقت سؤال نپرسیم","همه کارها را به ابزار بسپاریم","از یادگیری فرار کنیم"],a:0,e:"یادگیری، کنجکاوی و استفاده درست امروز، ما را برای آینده آماده می‌کند."},
   {t:"آینده هوش مصنوعی",q:"در آینده تصمیم نهایی درباره کارهای مهم با کیست؟","o":["با انسان‌ها","با رایانه خاموش","با هیچ‌کس","با شانسی انتخاب کردن"],a:0,e:"تصمیم‌گیری مسئولانه و اخلاقی همیشه بر عهده انسان است."},
   {t:"آینده هوش مصنوعی",q:"کدام جمله درباره آینده هوش مصنوعی درست‌تر است؟","o":["ابزارها پیشرفت می‌کنند، اما مهربانی و فکر ما آینده را قشنگ‌تر می‌کند","هوش مصنوعی همه کارها را خودش درست می‌کند و ما هیچ کاری نداریم","در آینده دیگر هیچ نیازی به یادگیری نیست","هوش مصنوعی همیشه بدون خطاست"],a:0,e:"فکر، تلاش و مهربانی انسان‌ها آینده را می‌سازد."}
@@ -584,7 +587,7 @@ const bank = {
   {t:"کاربردها و مثال‌های روزمره",q:"وقتی از دستیار صوتی می‌پرسیم «امروز هوا چطور است؟»، او چه کاری می‌کند؟","o":["حرف ما را می‌فهمد و جواب را می‌گوید","پنجره را باز می‌کند","چتر می‌سازد","باران می‌باراند"],a:0,e:"دستیار صوتی درخواست ما را تشخیص می‌دهد و پاسخ می‌دهد."},
 
   {t:"حوزه‌های کاربرد در زندگی",q:"در حوزه کشاورزی و محیط زیست، هوش مصنوعی چه کمکی می‌تواند بکند؟","o":["کمک به شناخت بیماری گیاهان و مراقبت بهتر از آب و زمین","کاشتن درخت با دست","باراندن برف","حذف کردن حیوانات"],a:0,e:"در کشاورزی و محیط زیست می‌تواند به مراقبت از گیاهان و منابع کمک کند."},
-  {t:"حوزه‌های کاربرد در زندگی",q:"در حوزه آموزش، چطور می‌توان از هوش مصنوعی درست استفاده کرد؟","o":["برای گرفتن توضیح ساده، مثال و تمرین در کنار یادگیری خودمان","برای نوشتن تکلیف بدون خواندن و یاد گرفتن","برای نرفتن به مدرسه","برای تقلب کردن"],a:0,e:"در آموزش باید ابزار را برای فهم بهتر به کار ببریم، نه فرار از یادگیری."},
+  {t:"حوزه‌های کاربرد در زندگی",q:"در حوزه آموزش، چطور می‌توان از هوش مصنوعی درست استفاده کرد؟","o":["برای گرفتن توضیح ساده، مثال و تمرین در کنار یادگیری خودمان","برای نوشتن تکلیف بدون خواندن و یاد گرفتن","برای نرفتن به مدرسه","برای تقلب کردن"],a:0,e:"در آموزش باید به درک عمیق‌تر و یادگیری واقعی کمک کند."},
   {t:"حوزه‌های کاربرد در زندگی",q:"کدام کار مربوط به حوزه سلامت و درمان است؟","o":["کمک به کادر درمان برای بررسی دقیق‌تر تصاویر و اطلاعات","ساختن بازی‌های فوتبالی","طراحی فرش","فروش بلیت سینما"],a:0,e:"کمک به بررسی تصاویر و مراقبت از سلامت در حوزه درمان است."},
   {t:"حوزه‌های کاربرد در زندگی",q:"در کدام حوزه می‌توان از هوش مصنوعی برای پیدا کردن مسیر سریع‌تر کمک گرفت؟","o":["حوزه حمل‌ونقل و سفر","حوزه خیاطی","حوزه موسیقی","حوزه نانوایی"],a:0,e:"مسیریابی و کمک به سفر در حوزه حمل‌ونقل کاربرد دارد."},
   {t:"حوزه‌های کاربرد در زندگی",q:"چرا در همه حوزه‌ها باید انسان هم حضور داشته باشد؟","o":["چون هوش مصنوعی ابزار است و فهم، مهربانی و مسئولیت با انسان است","چون رایانه بدون برق کار می‌کند","چون انسان هیچ کاری بلد نیست","چون ابزار همیشه غلط می‌گوید"],a:0,e:"انسان با دانش، تجربه و مسئولیت‌پذیری کارها را هدایت می‌کند."},
@@ -739,11 +742,34 @@ const gradeThemes={
 
 let questions=[],answers=[],index=0,studentName="",grade=1,reportSummary=null,elapsedSec=0,timerId=null,warnShown=false;
 let seenLessons={};
+let isReportActive=false;
+let ignoreNextPopState=false;
+
+function setShareStatus(text){
+ const el=document.getElementById("shareStatus");
+ if(!el)return;
+ if(!text){
+  el.textContent="";
+  el.classList.add("hidden");
+  return;
+ }
+ el.textContent=text;
+ el.classList.remove("hidden");
+}
 
 function updateHeaderVisibility(mode){
  const hero=document.getElementById("intro");
  if(!hero)return;
- hero.classList.toggle("hidden", mode === "quiz");
+ hero.classList.toggle("hidden", mode === "quiz" || mode === "report");
+}
+
+function pushReportHistoryGuard(){
+ isReportActive=true;
+ try{
+  if(!history.state || history.state.screen !== "report"){
+   history.pushState({screen:"report"},"",location.href);
+  }
+ }catch(e){}
 }
 
 function formatTime(sec){
@@ -804,8 +830,11 @@ function resumeSavedQuiz(){
   elapsedSec=Number(data.elapsedSec)||0;
   warnShown=Boolean(data.warnShown);
   seenLessons=data.seenLessons||{};
+  isReportActive=false;
+  setShareStatus("");
   applyGradeTheme(grade);
   document.getElementById("entry").classList.add("hidden");
+  document.getElementById("report").classList.add("hidden");
   document.getElementById("quiz").classList.remove("hidden");
   updateHeaderVisibility("quiz");
   document.getElementById("gradeLabel").textContent="پایه "+gradeNames[grade];
@@ -840,10 +869,12 @@ function startQuiz(){
  applyGradeTheme(grade);
  questions=bank[String(grade)].map(shuffleOptions);
  answers=Array(questions.length).fill(null);
- index=0;elapsedSec=0;warnShown=false;seenLessons={};
+ index=0;elapsedSec=0;warnShown=false;seenLessons={};isReportActive=false;
+ setShareStatus("");
  clearSavedQuiz();
  saveProgress();
  document.getElementById("entry").classList.add("hidden");
+ document.getElementById("report").classList.add("hidden");
  document.getElementById("quiz").classList.remove("hidden");
  updateHeaderVisibility("quiz");
  document.getElementById("gradeLabel").textContent="پایه "+gradeNames[grade];
@@ -985,7 +1016,7 @@ function finishQuiz(){
  const analysis=buildTopicAnalysis();
  reportSummary={correct,wrong,blank,pct,message,date,code,durationStr,analysis};
 
- let out=`<div class="result-head"><span class="pill">گزارش نتیجه آزمون</span><h1>🌟 آفرین ${escapeHtml(studentName)}!</h1><p>آزمون آشنایی با هوش مصنوعی | پایه ${gradeNames[grade]} | مدت زمان: ${durationStr}</p><div class="score">${toPersianDigits(pct)}٪</div><p>${message}</p><div class="chart"><span style="width:${pct}%"></span></div><div class="result-code">کد گزارش: ${code} | تاریخ: ${date}</div></div>`;
+ let out=`<div class="result-head"><span class="pill">گزارش نتیجه آزمون</span><h1>🌟 آفرین ${escapeHtml(studentName)}!</h1><p>آزمون آشنایی با هوش مصنوعی | پایه ${gradeNames[grade]} | مدت زمان: ${durationStr} | مخاطب گزارش: ${TEACHER_NAME}</p><div class="score">${toPersianDigits(pct)}٪</div><p>${message}</p><div class="chart"><span style="width:${pct}%"></span></div><div class="result-code">کد گزارش: ${code} | تاریخ: ${date}</div></div>`;
  out+=`<div class="stats"><div class="stat"><strong>${toPersianDigits(correct)}</strong>پاسخ صحیح</div><div class="stat"><strong>${toPersianDigits(wrong)}</strong>پاسخ نادرست</div><div class="stat"><strong>${toPersianDigits(blank)}</strong>بی‌پاسخ</div></div>`;
 
  out+=`<section class="analysis-box"><h2>📊 گزارش تحلیلی توانمندی‌ها بر اساس موضوع سؤال‌ها</h2><p class="small">عملکرد شما در هر بخش بر اساس درصد پاسخ درست و نوار پیشرفت نشان داده شده است:</p>`;
@@ -1004,9 +1035,11 @@ function finishQuiz(){
  });
  out+=`<p class="small">نام دانش‌آموز: ${escapeHtml(studentName)} | پایه: ${gradeNames[grade]} | تعداد سؤال: ${toPersianDigits(questions.length)} | مدت زمان: ${durationStr} | تاریخ: ${date}</p><p><b>یادت باشد:</b> مهم‌تر از نمره، چیزهایی است که یاد می‌گیری. 🌱</p>`;
  document.getElementById("reportContent").innerHTML=out;
+ setShareStatus("");
  document.getElementById("quiz").classList.add("hidden");
  document.getElementById("report").classList.remove("hidden");
  updateHeaderVisibility("report");
+ pushReportHistoryGuard();
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -1014,7 +1047,7 @@ function makeSummaryCardPNG(){
  return new Promise((resolve,reject)=>{
   const rows=reportSummary.analysis.rows;
   const rowH=70;
-  const height=380+rows.length*rowH+140;
+  const height=400+rows.length*rowH+140;
   const canvas=document.createElement("canvas");
   canvas.width=960;canvas.height=height;
   const ctx=canvas.getContext("2d");
@@ -1035,25 +1068,25 @@ function makeSummaryCardPNG(){
 
   ctx.fillStyle="#173f73";
   ctx.font="bold 32px Tahoma, Arial, sans-serif";
-  ctx.fillText("کارنامه تحلیلی آزمون هوش مصنوعی",896,82);
+  ctx.fillText("کارنامه تحلیلی آزمون هوش مصنوعی — تقدیم به "+TEACHER_NAME,896,82);
 
   ctx.fillStyle="#2864a8";
   ctx.font="bold 21px Tahoma, Arial, sans-serif";
-  ctx.fillText("دانش‌آموز: "+studentName+"   |   پایه: "+gradeNames[grade]+"   |   زمان: "+reportSummary.durationStr,896,126);
+  ctx.fillText("دانش‌آموز: "+studentName+"   |   پایه: "+gradeNames[grade]+"   |   زمان: "+reportSummary.durationStr,896,128);
 
   ctx.fillStyle="#14784d";
   ctx.font="bold 52px Tahoma, Arial, sans-serif";
-  ctx.fillText(toPersianDigits(reportSummary.pct)+"٪ کل",896,196);
+  ctx.fillText(toPersianDigits(reportSummary.pct)+"٪ کل",896,198);
 
   ctx.fillStyle="#1d2d43";
   ctx.font="bold 21px Tahoma, Arial, sans-serif";
-  ctx.fillText("صحیح: "+toPersianDigits(reportSummary.correct)+"    نادرست: "+toPersianDigits(reportSummary.wrong)+"    بی‌پاسخ: "+toPersianDigits(reportSummary.blank),896,240);
+  ctx.fillText("صحیح: "+toPersianDigits(reportSummary.correct)+"    نادرست: "+toPersianDigits(reportSummary.wrong)+"    بی‌پاسخ: "+toPersianDigits(reportSummary.blank),896,244);
 
   ctx.fillStyle="#3f536b";
   ctx.font="bold 21px Tahoma, Arial, sans-serif";
-  ctx.fillText("تحلیل عملکرد بر اساس بخش‌ها:",896,292);
+  ctx.fillText("تحلیل عملکرد بر اساس بخش‌ها:",896,296);
 
-  let y=336;
+  let y=340;
   const barW=260;
   const barH=14;
   const barRight=435;
@@ -1100,19 +1133,35 @@ function makeSummaryCardPNG(){
  });
 }
 
+function triggerBlobDownload(blob, filename){
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=filename;
+ document.body.appendChild(a);
+ a.click();
+ document.body.removeChild(a);
+ setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+
 async function downloadPNG(){
  if(!reportSummary)return;
  try{
   const png=await makeSummaryCardPNG();
-  const file=new File([png],"gozaresh-azmoon.png",{type:"image/png"});
+  const file=new File([png],"gozaresh-azmoon-"+studentName+".png",{type:"image/png"});
   if(navigator.canShare&&navigator.canShare({files:[file]})){
-   try{await navigator.share({files:[file],title:"گزارش آزمون هوش مصنوعی",text:"گزارش نتیجه آزمون "+studentName});return;}catch(e){}
+   try{
+    await navigator.share({
+     files:[file],
+     title:"گزارش نتیجه آزمون برای "+TEACHER_NAME,
+     text:buildBaleReportMessage()
+    });
+    setShareStatus("✅ تصویر نتیجه و متن گزارش برای "+TEACHER_NAME+" آماده و به اشتراک گذاشته شد.");
+    return;
+   }catch(e){}
   }
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(png);
-  a.download="gozaresh-azmoon.png";
-  a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  triggerBlobDownload(png,"gozaresh-azmoon.png");
+  setShareStatus("✅ تصویر کارت گزارش ذخیره شد.");
  }catch(e){
   alert("ساخت تصویر در این مرورگر ممکن نشد؛ از گزینه «چاپ / ذخیره PDF» استفاده کن.");
  }
@@ -1120,8 +1169,8 @@ async function downloadPNG(){
 
 function buildBaleReportMessage(){
  return [
-  "📊 نتیجه آزمون هوش مصنوعی",
-  "نام: "+studentName,
+  "سلام "+TEACHER_NAME+"، گزارش نتیجه آزمون هوش مصنوعی:",
+  "نام دانش‌آموز: "+studentName,
   "پایه: "+gradeNames[grade],
   "امتیاز کل: "+toPersianDigits(reportSummary.pct)+"٪",
   "صحیح: "+toPersianDigits(reportSummary.correct)+" | نادرست: "+toPersianDigits(reportSummary.wrong)+" | بی‌پاسخ: "+toPersianDigits(reportSummary.blank),
@@ -1153,29 +1202,80 @@ async function shareReport(){
  if(!reportSummary)return;
  const msg=buildBaleReportMessage();
  const copied=await copyTextSafely(msg);
+ let pngFile=null;
+ let pngBlob=null;
+ try{
+  pngBlob=await makeSummaryCardPNG();
+  pngFile=new File([pngBlob],"natije-"+studentName+".png",{type:"image/png"});
+ }catch(e){}
+
+ // اگر اشتراک‌گذاری فایل و متن در دستگاه پشتیبانی شود، تصویر + متن یکجا آماده می‌شود
+ if(pngFile && navigator.canShare && navigator.canShare({files:[pngFile]})){
+  try{
+   await navigator.share({
+    files:[pngFile],
+    title:"گزارش نتیجه برای "+TEACHER_NAME+" (@"+BALE_USERNAME+")",
+    text:msg
+   });
+   setShareStatus("✅ تصویر نتیجه و متن گزارش برای "+TEACHER_NAME+" آماده شد؛ در صورت بازگشت به برنامه، همین صفحه نتیجه حفظ شده است.");
+   return;
+  }catch(e){}
+ }
+
+ // در غیر این صورت، تصویر را دانلود می‌کنیم و متن را در کلیپ‌بورد می‌گذاریم تا در بله پیوست و ارسال شود
+ if(pngBlob){
+  triggerBlobDownload(pngBlob,"natije-azmoon-"+studentName+".png");
+ }
+
+ pushReportHistoryGuard();
  const baleWebUrl="https://ble.ir/"+BALE_USERNAME;
  const baleAppUrl="ble://"+BALE_USERNAME;
 
  const opened=window.open(baleWebUrl,"_blank","noopener,noreferrer");
- if(!opened){
-  window.location.href=baleWebUrl;
- }
  setTimeout(()=>{
   try{
    const probe=window.open(baleAppUrl,"_blank");
-   if(probe)setTimeout(()=>probe.close(),400);
+   if(probe)setTimeout(()=>{try{probe.close();}catch(e){}},400);
   }catch(e){}
- },120);
+ },150);
 
- if(copied){
-  alert("متن نتیجه در کلیپ‌بورد کپی شد و صفحه چت @" + BALE_USERNAME + " در بله باز شد؛ کافیست در کادر پیام Paste (جایگذاری) کنی و دکمه ارسال را بزنی.");
+ if(!opened){
+  // برای اینکه با بازگشت از مرورگر یا بله برنامه از کار نیفتد، در تب فعلی هم گارد تاریخچه را نگه می‌داریم
+  setShareStatus("📷 تصویر نتیجه دانلود شد و متن گزارش برای "+TEACHER_NAME+" کپی شد. چت @"+BALE_USERNAME+" در بله باز شد؛ تصویر را پیوست و متن را Paste کن.");
+  alert("تصویر نتیجه دانلود شد و متن گزارش برای " + TEACHER_NAME + " در کلیپ‌بورد کپی شد.\nصفحه چت @" + BALE_USERNAME + " باز شد؛ تصویر دانلود‌شده را پیوست و متن کپی‌شده را Paste و ارسال کن.");
  }else{
-  alert("صفحه چت @" + BALE_USERNAME + " در بله باز شد. متن زیر را کپی و در چت ارسال کن:\n\n" + msg);
+  setShareStatus("📷 تصویر نتیجه آماده/دانلود شد و متن گزارش برای "+TEACHER_NAME+" کپی شد. در چت @"+BALE_USERNAME+" تصویر را پیوست و متن را Paste کن.");
+  alert("تصویر نتیجه آماده شد و متن گزارش برای " + TEACHER_NAME + " در کلیپ‌بورد کپی شد.\nدر چت @" + BALE_USERNAME + " تصویر را پیوست کن و متن را Paste و ارسال کن.");
  }
 }
 
+window.addEventListener("popstate",()=>{
+ if(ignoreNextPopState){
+  ignoreNextPopState=false;
+  return;
+ }
+ if(isReportActive){
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("entry").classList.add("hidden");
+  document.getElementById("quiz").classList.add("hidden");
+  document.getElementById("report").classList.remove("hidden");
+  updateHeaderVisibility("report");
+  try{history.pushState({screen:"report"},"",location.href);}catch(e){}
+  setShareStatus("↩️ از خروج ناخواسته جلوگیری شد؛ شما در صفحه نتیجه آزمون هستید.");
+ }
+});
+
+window.addEventListener("beforeunload",e=>{
+ if(isReportActive && reportSummary){
+  e.preventDefault();
+  e.returnValue="";
+ }
+});
+
 function confirmRestart(){
  if(confirm("آیا مطمئنی می‌خواهی آزمون جدیدی شروع کنی؟")){
+  isReportActive=false;
+  setShareStatus("");
   clearSavedQuiz();
   location.reload();
  }
